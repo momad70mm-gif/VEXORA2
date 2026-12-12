@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="ar" dir="rtl" style="--bg: #070b14; --panel: #101a2b; --panel2: #0c1422; --blue: #1688ff; --cyan: #39c6ff; --text: #f4f8ff; --muted: #9aabc3; --line: #22334c;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>VEXORA | منتجات رقمية</title>
+<style>
+:root{--bg:#070b14;--panel:#101a2b;--panel2:#0c1422;--blue:#1688ff;--cyan:#39c6ff;--text:#f4f8ff;--muted:#9aabc3;--line:#22334c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;background:radial-gradient(circle at 80% -10%,color-mix(in srgb,var(--blue) 28%,transparent) 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1160px,92%);margin:auto}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
+.logo{font-size:clamp(20px,3vw,25px);font-weight:900;letter-spacing:2px;cursor:pointer;flex-shrink:0}
+.logo span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600;transition:.2s}
+nav a:hover{color:var(--text);background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.btn{border:0;border-radius:12px;padding:11px 17px;color:#fff;background:linear-gradient(120deg,var(--blue),color-mix(in srgb,var(--blue) 60%,#000));font-weight:750;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 28%,transparent);transition:0.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{background:var(--panel);box-shadow:none;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:#a83242;box-shadow:none;color:#fff}
+.btn.success{background:#0d9488;box-shadow:none;color:#fff}
+
+.hero{min-height:calc(100vh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 0;text-align:center;position:relative}
+.hero-glow{position:absolute;width:min(560px,92vw);height:320px;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 22%,transparent) 0%,transparent 70%);pointer-events:none;z-index:-1}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2.5px;font-size:clamp(11px,1.5vw,13px);background:color-mix(in srgb,var(--panel) 85%,var(--blue) 15%);border:1px solid var(--line);padding:6px 16px;border-radius:99px;display:inline-block}
+.hero h1{font-size:clamp(32px,6.5vw,64px);line-height:1.15;margin:18px 0 14px;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto 28px;line-height:1.85;font-size:clamp(14.5px,2vw,17px)}
+.hero-cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;width:100%}
+.btn-hero{padding:15px 32px;font-size:clamp(15px,2vw,17px);border-radius:15px;box-shadow:0 10px 30px color-mix(in srgb,var(--blue) 35%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:860px;margin-top:34px}
+.stat{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);padding:12px 14px;border-radius:14px;color:var(--text);font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 20px #0004}
+.stat.visitors{border-color:var(--cyan);background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 75%,var(--blue) 25%),var(--panel2));color:var(--cyan);padding:14px 20px;border-radius:15px;font-size:15px;width:auto}
+
+.store-content{display:none;animation:rise .45s ease both}
+.store-content.active{display:block}
+.section{padding:44px 0 60px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+.section h2{font-size:clamp(22px,3.5vw,30px);margin:0}
+.section-head p{color:var(--muted);margin:7px 0 0;font-size:14px}
+
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.toolbar input{flex:1;min-width:220px}
+.category-select{max-width:220px;width:100%}
+.field{width:100%;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;color:var(--text);outline:none;transition:.2s}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.product{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.28s ease;animation:rise .5s both;display:flex;flex-direction:column;height:100%}
+.product:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 18px 38px #0006}
+.img-box{width:100%;aspect-ratio:16/10;background:var(--panel2);overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:zoom-in;position:relative}
+.img-zoom-hint{position:absolute;bottom:8px;left:8px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--text);font-size:11px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);opacity:0;transition:.2s;pointer-events:none}
+.img-box:hover .img-zoom-hint{opacity:1}
+.product img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.product:hover img{transform:scale(1.04)}
+.product-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;color:var(--cyan);background:color-mix(in srgb,var(--panel) 75%,var(--blue) 25%);border:1px solid var(--line);padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:600}
+.product h3{margin:11px 0 7px;font-size:18px;line-height:1.4;cursor:pointer}
+.product h3:hover{color:var(--cyan)}
+.desc{color:var(--muted);font-size:13.5px;line-height:1.75;flex:1;margin-bottom:14px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);margin-top:auto}
+.price{font-size:19px;font-weight:900;color:var(--cyan)}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{grid-column:1/-1;text-align:center;padding:44px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+
+.pd-modal{width:min(760px,100%);background:var(--panel2);border:1px solid var(--line);border-radius:22px;overflow:hidden;padding:0}
+.pd-img-stage{background:radial-gradient(circle at center,var(--panel) 0%,var(--bg) 100%);padding:18px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;min-height:260px;max-height:56vh;overflow:auto}
+.pd-img-stage img{max-width:100%;max-height:50vh;object-fit:contain;border-radius:12px;box-shadow:0 12px 35px #0008;transition:transform .25s ease;cursor:zoom-in}
+.pd-img-stage img.zoomed{transform:scale(1.65);cursor:zoom-out;transform-origin:center center}
+.pd-close{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:22px;display:flex;align-items:center;justify-content:center;z-index:2}
+.pd-close:hover{border-color:var(--cyan);color:var(--cyan)}
+.pd-zoom-tip{position:absolute;bottom:10px;right:14px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:4px 10px;border-radius:99px;pointer-events:none}
+.pd-info{padding:20px 22px 24px}
+.pd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.pd-title{font-size:clamp(19px,3vw,24px);font-weight:900;margin:8px 0 0;line-height:1.35}
+.pd-price-box{background:var(--panel);border:1px solid var(--line);padding:10px 18px;border-radius:14px;font-size:clamp(18px,2.5vw,22px);font-weight:900;color:var(--cyan);white-space:nowrap}
+.pd-details-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:14px}
+.pd-details-label{font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pd-details-text{color:var(--text);font-size:14.5px;line-height:1.9;white-space:pre-line;margin:0}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#000b;z-index:40;display:none;align-items:center;justify-content:center;padding:14px}
+.modal{width:min(780px,100%);max-height:90vh;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 25px 80px #0009;color:var(--text)}
+.modal h2{margin:0 0 15px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.preview{width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:var(--bg);margin-top:10px;display:none}
+.admin-list{display:grid;gap:8px;margin-top:14px;max-height:260px;overflow:auto}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:10px}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.close{float:left;background:transparent;border:0;color:var(--text);font-size:24px}
+.toast{position:fixed;bottom:20px;right:20px;max-width:calc(100vw - 40px);background:var(--panel);border:1px solid var(--cyan);color:var(--text);padding:12px 18px;border-radius:12px;z-index:60;box-shadow:0 10px 30px #0008;display:none;font-size:14px}
+.export-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:15px}
+.review-card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.stars{color:#fbbf24;letter-spacing:2px;font-size:14px;flex-shrink:0}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.admin-tab.active{background:linear-gradient(120deg,var(--blue),color-mix(in srgb,var(--blue) 60%,#000));color:#fff;border-color:transparent}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:11px}
+.color-field{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);padding:9px 12px;border-radius:11px}
+.color-field input[type="color"]{width:42px;height:32px;border:0;background:transparent;cursor:pointer;padding:0}
+.field-label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:640px){
+  nav{display:none}
+  .nav{min-height:64px}
+  .btn{padding:10px 14px;font-size:13.5px}
+  .hero{min-height:auto;padding:34px 0 28px}
+  .hero p{margin-bottom:22px}
+  .hero-cta-row{flex-direction:column;gap:10px}
+  .btn-hero{width:100%;max-width:340px;padding:14px 20px}
+  .stat.visitors{width:100%;max-width:340px;justify-content:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+  .stat{padding:10px;font-size:12.5px}
+  .section{padding:30px 0 44px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar input,.category-select{max-width:none;width:100%}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .product-body{padding:15px}
+  .formgrid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .foot{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo" id="logoHome">VEX<span>ORA</span></div>
+    <nav>
+      <a href="#home" id="navHome">الرئيسية</a>
+      <a href="#products" class="store-link" id="navProducts">المنتجات</a>
+      <a href="#reviews" class="store-link" id="navReviews">التعليقات</a>
+      <a href="#contact" class="store-link" id="navContact">التواصل</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn secondary" id="langToggle" title="Switch Language">EN</button>
+      <button class="btn secondary" id="adminOpen">⚙ الإدارة</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="home">
+    <div class="hero-glow"></div>
+    <div class="eyebrow" id="heroEyebrow">VEXORA DIGITAL STORE</div>
+    <h1 id="heroTitle">منتجات رقمية <span>VEXORA</span></h1>
+    <p id="heroDesc">وجهتك الأولى للحصول على أفضل المنتجات الرقمية، البطاقات، والاشتراكات بأعلى جودة وأسرع تسليم فوري.</p>
+    <div class="hero-cta-row">
+      <button class="btn btn-hero" id="browseProductsBtn">🛍️ تصفح المنتجات</button>
+      <div class="stat visitors" id="visitorsBox" title="عدد الزوار الحقيقيين للمتجر"><span id="visitorsLabel">👁️ الزائرين:</span> <strong id="visitorCount">١</strong></div>
+    </div>
+    <div class="stats" id="featuresBar">
+      <div class="stat" id="feat1">⚡ تسليم فوري ومضمون</div>
+      <div class="stat" id="feat2">🛡️ موثوقية وأمان تام</div>
+      <div class="stat" id="feat3">💎 أسعار تنافسية</div>
+      <div class="stat" id="feat4">💬 دعم فني مباشر</div>
+    </div>
+  </section>
+
+  <div id="storeContent" class="store-content">
+    <section class="section wrap" id="products">
+      <div class="section-head">
+        <div>
+          <h2 id="productsHeading">المنتجات المتاحة</h2>
+          <p id="productsSub">اختر المنتج لعرض تفاصيله والتواصل للاستفسار.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" class="field" placeholder="ابحث عن منتج...">
+        <select id="category" class="field category-select">
+          <option value="" id="catAll">كل التصنيفات</option>
+          <option value="ألعاب" id="catGames">ألعاب</option>
+          <option value="حسابات ألعاب" id="catAccounts">حسابات ألعاب</option>
+          <option value="بطاقات وشحن" id="catCards">بطاقات وشحن</option>
+          <option value="أخرى" id="catOther">أخرى</option>
+        </select>
+      </div>
+      <div class="grid" id="productsGrid">
+    <article class="product">
+      <div class="img-box" onclick="openProductDetail(1)" title="🔍 عرض التفاصيل">
+        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23101f33%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%2362baff%22%20font-size%3D%2238%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22Arial%22%3EVEXORA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="بطاقة ستور بلايستيشن 20$">
+        <span class="img-zoom-hint">🔍 عرض التفاصيل</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">بطاقات وشحن</span>
+        <h3 onclick="openProductDetail(1)">بطاقة ستور بلايستيشن 20$</h3>
+        <div class="desc">تسليم فوري للكود الرقمي - الحساب الأمريكي.</div>
+        <div class="price-row">
+          <span class="price">٧٥ ر.س</span>
+          <div class="card-actions">
+            <button class="btn secondary" style="padding:9px 12px;font-size:13px" onclick="openProductDetail(1)">التفاصيل</button>
+            <button class="btn" style="padding:9px 14px;font-size:13.5px" onclick="contactProduct(1)">استفسر</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="product">
+      <div class="img-box" onclick="openProductDetail(2)" title="🔍 عرض التفاصيل">
+        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23101f33%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%2362baff%22%20font-size%3D%2238%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22Arial%22%3EVEXORA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="اشتراك بلس إكسترا - سنة">
+        <span class="img-zoom-hint">🔍 عرض التفاصيل</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">حسابات ألعاب</span>
+        <h3 onclick="openProductDetail(2)">اشتراك بلس إكسترا - سنة</h3>
+        <div class="desc">وصول لمكتبة ضخمة من الألعاب الحصرية واللعب أونلاين.</div>
+        <div class="price-row">
+          <span class="price">٢٢٠ ر.س</span>
+          <div class="card-actions">
+            <button class="btn secondary" style="padding:9px 12px;font-size:13px" onclick="openProductDetail(2)">التفاصيل</button>
+            <button class="btn" style="padding:9px 14px;font-size:13.5px" onclick="contactProduct(2)">استفسر</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="product">
+      <div class="img-box" onclick="openProductDetail(3)" title="🔍 عرض التفاصيل">
+        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23101f33%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%2362baff%22%20font-size%3D%2238%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22Arial%22%3EVEXORA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="بطاقة شحن ستيم 50$">
+        <span class="img-zoom-hint">🔍 عرض التفاصيل</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">بطاقات وشحن</span>
+        <h3 onclick="openProductDetail(3)">بطاقة شحن ستيم 50$</h3>
+        <div class="desc">كود شحن فوري لحساب ستيم العالمي بدون رسوم إضافية.</div>
+        <div class="price-row">
+          <span class="price">١٨٨ ر.س</span>
+          <div class="card-actions">
+            <button class="btn secondary" style="padding:9px 12px;font-size:13px" onclick="openProductDetail(3)">التفاصيل</button>
+            <button class="btn" style="padding:9px 14px;font-size:13.5px" onclick="contactProduct(3)">استفسر</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  
+    <article class="product">
+      <div class="img-box" onclick="openProductDetail(4)" title="🔍 عرض التفاصيل">
+        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23101f33%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%2362baff%22%20font-size%3D%2238%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20font-family%3D%22Arial%22%3EVEXORA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="حساب لعبة إلكترونية مميز">
+        <span class="img-zoom-hint">🔍 عرض التفاصيل</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">حسابات ألعاب</span>
+        <h3 onclick="openProductDetail(4)">حساب لعبة إلكترونية مميز</h3>
+        <div class="desc">حساب جاهز بمستويات متقدمة وضمان تشغيل كامل.</div>
+        <div class="price-row">
+          <span class="price">١٤٩ ر.س</span>
+          <div class="card-actions">
+            <button class="btn secondary" style="padding:9px 12px;font-size:13px" onclick="openProductDetail(4)">التفاصيل</button>
+            <button class="btn" style="padding:9px 14px;font-size:13.5px" onclick="contactProduct(4)">استفسر</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+    </section>
+
+    <section class="section wrap" id="reviews">
+      <div class="section-head">
+        <div>
+          <h2 id="reviewsHeading">آراء وتعليقات العملاء</h2>
+          <p id="reviewsSub">شاركنا تجربتك مع متجر VEXORA.</p>
+        </div>
+      </div>
+      <div class="product" id="reviewFormCard" style="padding:20px;margin-bottom:22px;height:auto">
+        <div class="formgrid">
+          <input class="field" id="revName" placeholder="اسمك الكريم">
+          <select class="field" id="revRating">
+            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+            <option value="3">⭐⭐⭐ (3/5)</option>
+            <option value="2">⭐⭐ (2/5)</option>
+            <option value="1">⭐ (1/5)</option>
+          </select>
+          <textarea class="field full" id="revText" rows="3" placeholder="اكتب تعليقك أو رأيك هنا..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" id="addReviewBtn">نشر التعليق</button>
+        </div>
+      </div>
+      <div class="grid" id="reviewsGrid">
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>عبدالله السبيعي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">سرعة في التسليم وتعامل راقي جداً، أنصح بالتعامل معهم!</p>
+      </div>
+      <div class="small">2026-12-10</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>فهد الحربي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أفضل متجر أسعارهم ممتازة والرد سريع على الواتساب.</p>
+      </div>
+      <div class="small">2026-12-11</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>نورة القحطاني</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">وصل الكود في ثوانٍ معدودة واشتغل معي بدون أي مشكلة.</p>
+      </div>
+      <div class="small">2026-12-10</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>خالد الدوسري</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">تجربة ممتازة جداً والأسعار منافسة مقارنة بغيرهم.</p>
+      </div>
+      <div class="small">2026-12-09</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>سارة العتيبي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أمان ومصداقية عالية، تعاملت معهم أكثر من مرة وكل مرة أفضل.</p>
+      </div>
+      <div class="small">2026-12-09</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>محمد الشمري</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">الدعم الفني متعاون جداً وشرحوا لي كل شيء بوضوح.</p>
+      </div>
+      <div class="small">2026-12-08</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>ريم المطيري</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">البطاقات أصلية وتسليمها سريع، متجر مرتب وسهل.</p>
+      </div>
+      <div class="small">2026-12-08</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>عبدالرحمن الغامدي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">ما توقعت السرعة هذي في إرسال الطلب، شكراً لكم.</p>
+      </div>
+      <div class="small">2026-12-07</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>هند الزهراني</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">واجهة جميلة وتجربة شراء سلسة والأسعار مناسبة جداً.</p>
+      </div>
+      <div class="small">2026-12-07</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>سلطان العنزي</strong>
+          <span class="stars">★★★☆☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">المنتج ممتاز لكن تأخر الرد دقائق بسيطة وقت الذروة.</p>
+      </div>
+      <div class="small">2026-12-06</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>لمى المالكي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">من أفضل المتاجر الرقمية اللي تعاملت معها، ثقة وأمان.</p>
+      </div>
+      <div class="small">2026-12-06</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>ياسر الشهري</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">شحنت حسابي بكل سهولة والسعر أوفر من أماكن كثيرة.</p>
+      </div>
+      <div class="small">2026-12-05</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>أروى السلمي</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">خدمة رائعة وتنوع ممتاز في المنتجات الرقمية.</p>
+      </div>
+      <div class="small">2026-12-05</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>تركي الرشيدي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">تسليم فوري ومضمون 100%، أكيد راح أرجع أطلب مرة ثانية.</p>
+      </div>
+      <div class="small">2026-12-04</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>دانة الحسن</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أسلوب محترم وسرعة استجابة، يعطيكم ألف عافية.</p>
+      </div>
+      <div class="small">2026-12-04</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>ماجد السعيد</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">جودة عالية والتزام بالوعود، أنصح فيه بقوة.</p>
+      </div>
+      <div class="small">2026-12-03</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>شهد المنصور</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أعجبني وضوح التفاصيل وسهولة التواصل مع المتجر.</p>
+      </div>
+      <div class="small">2026-12-03</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>عمر البقمي</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">بطاقة اشتغلت فوراً بدون أي مشاكل، متجر يعتمد عليه.</p>
+      </div>
+      <div class="small">2026-12-02</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>جود الخالدي</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أسعار طيبة وتعامل سريع، تجربة موفقة.</p>
+      </div>
+      <div class="small">2026-12-02</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>بندر الدليم</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أفضل تعامل ووضوح في الأسعار، الله يبارك لكم.</p>
+      </div>
+      <div class="small">2026-12-01</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>روان العبدالله</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">سريعين جداً في الإنجاز ومصداقية واضحة.</p>
+      </div>
+      <div class="small">2026-12-01</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>سعد التميمي</strong>
+          <span class="stars">★★★☆☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">جيد جداً بشكل عام والمنتج مطابق للوصف تماماً.</p>
+      </div>
+      <div class="small">2026-11-30</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>غادة الهديب</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">متجر منظم وموثوق والخدمة تفوق التوقعات.</p>
+      </div>
+      <div class="small">2026-11-30</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>فيصل الجعيد</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">طلبت أكثر من منتج وكلها وصلت بسرعة وبجودة ممتازة.</p>
+      </div>
+      <div class="small">2026-11-29</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>مها النفيعي</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">تجربة مريحة جداً وسهلة من البداية للنهاية.</p>
+      </div>
+      <div class="small">2026-11-29</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>وليد الزيد</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">ممتاز جداً والأسعار منطقية والرد سريع.</p>
+      </div>
+      <div class="small">2026-11-28</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>أمل الصالح</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">حبيت سرعة التسليم واهتمامهم بأدق التفاصيل.</p>
+      </div>
+      <div class="small">2026-11-28</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>نايف الحمود</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">متجر ممتاز وواضح، تعامل راقٍ وسريع.</p>
+      </div>
+      <div class="small">2026-11-27</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>حصة المبارك</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">دايماً أرجع لـ VEXORA لأنهم مضمونين وسريعين.</p>
+      </div>
+      <div class="small">2026-11-27</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>زياد الفهيد</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">كل شيء مضبوط والخدمة ممتازة جداً.</p>
+      </div>
+      <div class="small">2026-11-26</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>نجلاء العلي</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">تجربة إيجابية والمنتجات الرقمية أصلية.</p>
+      </div>
+      <div class="small">2026-11-26</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>طلال الماجد</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">سرعة وأمان وأسعار تنافسية فعلاً.</p>
+      </div>
+      <div class="small">2026-11-25</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>إيمان الراشد</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">تعامل ممتاز وشرح واضح قبل وبعد الطلب.</p>
+      </div>
+      <div class="small">2026-11-25</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>راكان السليمان</strong>
+          <span class="stars">★★★★☆</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">جيد جداً وسريع في التسليم، شكراً لفريق العمل.</p>
+      </div>
+      <div class="small">2026-11-24</div>
+    </article>
+  
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>عبير الخضير</strong>
+          <span class="stars">★★★★★</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">أفضل متجر للبطاقات والاشتراكات بدون منازع.</p>
+      </div>
+      <div class="small">2026-11-24</div>
+    </article>
+  </div>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <div class="section-head">
+        <div>
+          <h2 id="contactHeading">تواصل معنا</h2>
+          <p id="contactSub">للاستفسارات حول المنتجات والتوفر.</p>
+        </div>
+      </div>
+      <div class="product" style="padding:20px;height:auto">
+        <p id="contactDesc" style="color:var(--muted);line-height:1.9">يمكنك التواصل عبر واتساب أو البريد الإلكتروني مباشرة للاستفسار والطلب.</p>
+        <div class="actions">
+          <a id="whatsLink" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration: none; opacity: 0.5;">واتساب</a>
+          <a id="mailLink" class="btn secondary" href="#" style="text-decoration: none; opacity: 0.5;">البريد الإلكتروني</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> VEXORA. <span id="rightsText">جميع الحقوق محفوظة.</span></span>
+    <span id="footerStoreTag">متجر المنتجات الرقمية</span>
+  </div>
+</footer>
+
+<div class="overlay" id="loginOverlay" style="display: none;">
+  <div class="modal" style="max-width:390px">
+    <button class="close" data-close="">×</button>
+    <h2>دخول الإدارة</h2>
+    <p class="small">أدخل كلمة مرور لوحة الإدارة للمتابعة.</p>
+    <input class="field" id="adminPassword" type="password" placeholder="كلمة المرور">
+    <div class="actions"><button class="btn" id="loginBtn">دخول</button></div>
+    <p class="small" id="loginError" style="color:#ff6b6b"></p>
+  </div>
+</div>
+
+<div class="overlay" id="adminOverlay" style="display: none;">
+  <div class="modal">
+    <button class="close" data-close="">×</button>
+    <h2>لوحة إدارة VEXORA الشاملة</h2>
+    <p class="small">تحكم كامل في المنتجات، النصوص، الألوان، الأقسام، التعليقات، وبيانات التواصل.</p>
+
+    <div class="admin-tabs">
+      <button class="btn secondary admin-tab active" data-tab="tabProducts">🛍️ المنتجات</button>
+      <button class="btn secondary admin-tab" data-tab="tabCustomize">🎨 تخصيص المتجر والألوان والنصوص</button>
+      <button class="btn secondary admin-tab" data-tab="tabReviewsContact">💬 التعليقات والتواصل</button>
+    </div>
+
+    <div id="tabProducts" class="admin-tab-panel">
+      <h3>إضافة / تعديل منتج</h3>
+      <div class="formgrid">
+        <input class="field" id="pName" placeholder="اسم المنتج (عربي)">
+        <input class="field" id="pNameEn" placeholder="Product Name (English - اختياري)">
+        <select class="field" id="pCategory">
+          <option>ألعاب</option>
+          <option>حسابات ألعاب</option>
+          <option>بطاقات وشحن</option>
+          <option>أخرى</option>
+        </select>
+        <input class="field" id="pPrice" type="number" min="0" step="0.01" placeholder="السعر بالريال (SAR)">
+        <input class="field" id="pDesc" placeholder="وصف مختصر (عربي)">
+        <input class="field" id="pDescEn" placeholder="Short Description (English - اختياري)">
+        <div class="full">
+          <label class="btn secondary" for="pImageFile" style="display:inline-block">📸 إضافة صورة من الألبوم</label>
+          <input id="pImageFile" type="file" accept="image/*" hidden="">
+          <img id="imagePreview" class="preview" alt="معاينة الصورة">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="saveProduct">حفظ المنتج</button>
+        <button class="btn secondary" id="clearForm">تفريغ الحقول</button>
+        <button class="btn danger" id="deleteAllProductsBtn">🗑️ حذف جميع المنتجات</button>
+      </div>
+      <div class="admin-list" id="adminList">
+    <div class="admin-item">
+      <span>بطاقة ستور بلايستيشن 20$ — 75 ر.س</span>
+      <span>
+        <button class="btn secondary" onclick="editProduct(1)">تعديل</button>
+        <button class="btn danger" onclick="deleteProduct(1)">حذف</button>
+      </span>
+    </div>
+  
+    <div class="admin-item">
+      <span>اشتراك بلس إكسترا - سنة — 220 ر.س</span>
+      <span>
+        <button class="btn secondary" onclick="editProduct(2)">تعديل</button>
+        <button class="btn danger" onclick="deleteProduct(2)">حذف</button>
+      </span>
+    </div>
+  
+    <div class="admin-item">
+      <span>بطاقة شحن ستيم 50$ — 188 ر.س</span>
+      <span>
+        <button class="btn secondary" onclick="editProduct(3)">تعديل</button>
+        <button class="btn danger" onclick="deleteProduct(3)">حذف</button>
+      </span>
+    </div>
+  
+    <div class="admin-item">
+      <span>حساب لعبة إلكترونية مميز — 149 ر.س</span>
+      <span>
+        <button class="btn secondary" onclick="editProduct(4)">تعديل</button>
+        <button class="btn danger" onclick="deleteProduct(4)">حذف</button>
+      </span>
+    </div>
+  </div>
+    </div>
+
+    <div id="tabCustomize" class="admin-tab-panel" style="display:none">
+      <h3>🎨 ألوان المتجر وسعر الصرف (USD)</h3>
+      <div class="formgrid">
+        <div class="color-field">
+          <span>الخلفية الرئيسية</span>
+          <input type="color" id="colBg" value="#070b14">
+        </div>
+        <div class="color-field">
+          <span>لون البطاقات</span>
+          <input type="color" id="colPanel" value="#101a2b">
+        </div>
+        <div class="color-field">
+          <span>اللون الأساسي (أزرق)</span>
+          <input type="color" id="colBlue" value="#1688ff">
+        </div>
+        <div class="color-field">
+          <span>اللون المميز (سماوي)</span>
+          <input type="color" id="colCyan" value="#39c6ff">
+        </div>
+        <div class="color-field">
+          <span>لون النص الرئيسي</span>
+          <input type="color" id="colText" value="#f4f8ff">
+        </div>
+        <div class="color-field">
+          <span>لون النص الفرعي</span>
+          <input type="color" id="colMuted" value="#9aabc3">
+        </div>
+        <div class="full">
+          <label class="field-label">سعر الدولار الأمريكي (1 USD = كم SAR؟)</label>
+          <input class="field" id="usdRateInput" type="number" step="0.01" min="0.1" placeholder="3.75">
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">👁️ إظهار / إخفاء وإيقاف أقسام الموقع</h3>
+      <div class="formgrid">
+        <label class="toggle-row">
+          <span>قسم المنتجات</span>
+          <input type="checkbox" id="visProducts" checked="">
+        </label>
+        <label class="toggle-row">
+          <span>قسم تعليقات العملاء</span>
+          <input type="checkbox" id="visReviews" checked="">
+        </label>
+        <label class="toggle-row">
+          <span>نموذج إضافة تعليق جديد</span>
+          <input type="checkbox" id="visReviewForm" checked="">
+        </label>
+        <label class="toggle-row">
+          <span>قسم التواصل</span>
+          <input type="checkbox" id="visContact" checked="">
+        </label>
+        <label class="toggle-row">
+          <span>عداد الزوار</span>
+          <input type="checkbox" id="visVisitors" checked="">
+        </label>
+        <label class="toggle-row">
+          <span>شريط المميزات الأربع</span>
+          <input type="checkbox" id="visFeatures" checked="">
+        </label>
+      </div>
+
+      <h3 style="margin-top:20px">✏️ تعديل نصوص الموقع (عربي / إنجليزي)</h3>
+      <div class="formgrid">
+        <div>
+          <label class="field-label">العنوان الرئيسي (عربي)</label>
+          <input class="field" id="txtHeroTitleAr">
+        </div>
+        <div>
+          <label class="field-label">Hero Title (English)</label>
+          <input class="field" id="txtHeroTitleEn">
+        </div>
+        <div class="full">
+          <label class="field-label">وصف الصفحة الرئيسية (عربي)</label>
+          <textarea class="field" id="txtHeroDescAr" rows="2"></textarea>
+        </div>
+        <div class="full">
+          <label class="field-label">Hero Description (English)</label>
+          <textarea class="field" id="txtHeroDescEn" rows="2"></textarea>
+        </div>
+        <div>
+          <label class="field-label">عنوان قسم المنتجات (عربي)</label>
+          <input class="field" id="txtProductsHeadAr">
+        </div>
+        <div>
+          <label class="field-label">Products Heading (English)</label>
+          <input class="field" id="txtProductsHeadEn">
+        </div>
+        <div>
+          <label class="field-label">عنوان قسم التواصل (عربي)</label>
+          <input class="field" id="txtContactHeadAr">
+        </div>
+        <div>
+          <label class="field-label">Contact Heading (English)</label>
+          <input class="field" id="txtContactHeadEn">
+        </div>
+        <div class="full">
+          <label class="field-label">نص التواصل (عربي)</label>
+          <input class="field" id="txtContactDescAr">
+        </div>
+        <div class="full">
+          <label class="field-label">Contact Description (English)</label>
+          <input class="field" id="txtContactDescEn">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="saveCustomizationsBtn">💾 حفظ وتطبيق جميع التعديلات</button>
+        <button class="btn secondary" id="resetCustomizationsBtn">↩️ استعادة الإعدادات الافتراضية</button>
+      </div>
+    </div>
+
+    <div id="tabReviewsContact" class="admin-tab-panel" style="display:none">
+      <h3>بيانات التواصل</h3>
+      <div class="formgrid">
+        <input class="field" id="settingWhats" placeholder="رقم واتساب مع مفتاح الدولة (مثال: 966500000000)">
+        <input class="field" id="settingEmail" type="email" placeholder="البريد الإلكتروني">
+      </div>
+      <div class="actions"><button class="btn" id="saveSettings">حفظ بيانات التواصل</button></div>
+
+      <hr style="border-color:var(--line);margin:22px 0">
+      <h3>إدارة التعليقات (<span id="adminReviewsCount">35</span>)</h3>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn danger" id="deleteAllReviewsBtn">🗑️ حذف جميع التعليقات</button>
+      </div>
+      <div class="admin-list" id="adminReviewsList">
+    <div class="admin-item">
+      <span><b>عبدالله السبيعي</b> (5★): سرعة في التسليم وتعامل راقي جداً، أنصح بالتعا...</span>
+      <button class="btn danger" onclick="deleteReview(101)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>فهد الحربي</b> (5★): أفضل متجر أسعارهم ممتازة والرد سريع على الوات...</span>
+      <button class="btn danger" onclick="deleteReview(102)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>نورة القحطاني</b> (5★): وصل الكود في ثوانٍ معدودة واشتغل معي بدون أي ...</span>
+      <button class="btn danger" onclick="deleteReview(103)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>خالد الدوسري</b> (4★): تجربة ممتازة جداً والأسعار منافسة مقارنة بغير...</span>
+      <button class="btn danger" onclick="deleteReview(104)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>سارة العتيبي</b> (5★): أمان ومصداقية عالية، تعاملت معهم أكثر من مرة ...</span>
+      <button class="btn danger" onclick="deleteReview(105)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>محمد الشمري</b> (5★): الدعم الفني متعاون جداً وشرحوا لي كل شيء بوضو...</span>
+      <button class="btn danger" onclick="deleteReview(106)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>ريم المطيري</b> (4★): البطاقات أصلية وتسليمها سريع، متجر مرتب وسهل....</span>
+      <button class="btn danger" onclick="deleteReview(107)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>عبدالرحمن الغامدي</b> (5★): ما توقعت السرعة هذي في إرسال الطلب، شكراً لكم...</span>
+      <button class="btn danger" onclick="deleteReview(108)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>هند الزهراني</b> (5★): واجهة جميلة وتجربة شراء سلسة والأسعار مناسبة ...</span>
+      <button class="btn danger" onclick="deleteReview(109)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>سلطان العنزي</b> (3★): المنتج ممتاز لكن تأخر الرد دقائق بسيطة وقت ال...</span>
+      <button class="btn danger" onclick="deleteReview(110)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>لمى المالكي</b> (5★): من أفضل المتاجر الرقمية اللي تعاملت معها، ثقة...</span>
+      <button class="btn danger" onclick="deleteReview(111)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>ياسر الشهري</b> (5★): شحنت حسابي بكل سهولة والسعر أوفر من أماكن كثي...</span>
+      <button class="btn danger" onclick="deleteReview(112)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>أروى السلمي</b> (4★): خدمة رائعة وتنوع ممتاز في المنتجات الرقمية....</span>
+      <button class="btn danger" onclick="deleteReview(113)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>تركي الرشيدي</b> (5★): تسليم فوري ومضمون 100%، أكيد راح أرجع أطلب مر...</span>
+      <button class="btn danger" onclick="deleteReview(114)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>دانة الحسن</b> (5★): أسلوب محترم وسرعة استجابة، يعطيكم ألف عافية....</span>
+      <button class="btn danger" onclick="deleteReview(115)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>ماجد السعيد</b> (4★): جودة عالية والتزام بالوعود، أنصح فيه بقوة....</span>
+      <button class="btn danger" onclick="deleteReview(116)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>شهد المنصور</b> (5★): أعجبني وضوح التفاصيل وسهولة التواصل مع المتجر...</span>
+      <button class="btn danger" onclick="deleteReview(117)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>عمر البقمي</b> (5★): بطاقة اشتغلت فوراً بدون أي مشاكل، متجر يعتمد ...</span>
+      <button class="btn danger" onclick="deleteReview(118)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>جود الخالدي</b> (4★): أسعار طيبة وتعامل سريع، تجربة موفقة....</span>
+      <button class="btn danger" onclick="deleteReview(119)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>بندر الدليم</b> (5★): أفضل تعامل ووضوح في الأسعار، الله يبارك لكم....</span>
+      <button class="btn danger" onclick="deleteReview(120)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>روان العبدالله</b> (5★): سريعين جداً في الإنجاز ومصداقية واضحة....</span>
+      <button class="btn danger" onclick="deleteReview(121)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>سعد التميمي</b> (3★): جيد جداً بشكل عام والمنتج مطابق للوصف تماماً....</span>
+      <button class="btn danger" onclick="deleteReview(122)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>غادة الهديب</b> (5★): متجر منظم وموثوق والخدمة تفوق التوقعات....</span>
+      <button class="btn danger" onclick="deleteReview(123)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>فيصل الجعيد</b> (5★): طلبت أكثر من منتج وكلها وصلت بسرعة وبجودة ممت...</span>
+      <button class="btn danger" onclick="deleteReview(124)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>مها النفيعي</b> (4★): تجربة مريحة جداً وسهلة من البداية للنهاية....</span>
+      <button class="btn danger" onclick="deleteReview(125)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>وليد الزيد</b> (5★): ممتاز جداً والأسعار منطقية والرد سريع....</span>
+      <button class="btn danger" onclick="deleteReview(126)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>أمل الصالح</b> (5★): حبيت سرعة التسليم واهتمامهم بأدق التفاصيل....</span>
+      <button class="btn danger" onclick="deleteReview(127)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>نايف الحمود</b> (4★): متجر ممتاز وواضح، تعامل راقٍ وسريع....</span>
+      <button class="btn danger" onclick="deleteReview(128)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>حصة المبارك</b> (5★): دايماً أرجع لـ VEXORA لأنهم مضمونين وسريعين....</span>
+      <button class="btn danger" onclick="deleteReview(129)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>زياد الفهيد</b> (5★): كل شيء مضبوط والخدمة ممتازة جداً....</span>
+      <button class="btn danger" onclick="deleteReview(130)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>نجلاء العلي</b> (4★): تجربة إيجابية والمنتجات الرقمية أصلية....</span>
+      <button class="btn danger" onclick="deleteReview(131)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>طلال الماجد</b> (5★): سرعة وأمان وأسعار تنافسية فعلاً....</span>
+      <button class="btn danger" onclick="deleteReview(132)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>إيمان الراشد</b> (5★): تعامل ممتاز وشرح واضح قبل وبعد الطلب....</span>
+      <button class="btn danger" onclick="deleteReview(133)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>راكان السليمان</b> (4★): جيد جداً وسريع في التسليم، شكراً لفريق العمل....</span>
+      <button class="btn danger" onclick="deleteReview(134)">حذف</button>
+    </div>
+  
+    <div class="admin-item">
+      <span><b>عبير الخضير</b> (5★): أفضل متجر للبطاقات والاشتراكات بدون منازع....</span>
+      <button class="btn danger" onclick="deleteReview(135)">حذف</button>
+    </div>
+  </div>
+    </div>
+
+    <hr style="border-color:var(--line);margin:22px 0">
+    <div class="export-box">
+      <h3 style="margin-top:0;color:var(--cyan)">🌐 نشر المتجر على الإنترنت (للزوار)</h3>
+      <p class="small">لكي تظهر المنتجات، التعديلات، الألوان، والتعليقات التي أضفتها لجميع الزوار عند رفع الموقع على الإنترنت، اضغط على الزر بالأسفل لتحميل نسخة جاهزة من ملف <b>index.html</b>:</p>
+      <div class="actions">
+        <button class="btn success" id="downloadSiteBtn">⬇️ تحميل ملف الموقع الجاهز للنشر (index.html)</button>
+        <button class="btn danger" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="productDetailOverlay" style="display: none;">
+  <div class="modal pd-modal">
+    <div class="pd-img-stage">
+      <button class="pd-close" data-close="" title="إغلاق">×</button>
+      <img id="pdImg" src="" alt="صورة المنتج">
+      <span class="pd-zoom-tip">🔍 اضغط على الصورة للتكبير / التصغير</span>
+    </div>
+    <div class="pd-info">
+      <div class="pd-top">
+        <div>
+          <span class="tag" id="pdCategory"></span>
+          <h2 class="pd-title" id="pdTitle"></h2>
+        </div>
+        <div class="pd-price-box" id="pdPrice"></div>
+      </div>
+      <div class="pd-details-box">
+        <div class="pd-details-label" id="pdDetailsLabel">📋 تفاصيل المنتج</div>
+        <p class="pd-details-text" id="pdDesc"></p>
+      </div>
+      <div class="actions" style="margin-top:18px">
+        <button class="btn" id="pdOrderBtn" style="flex:1;padding:13px 20px;font-size:15.5px">💬 اطلب / استفسر عن المنتج الآن</button>
+        <button class="btn secondary" id="pdCloseBtn" data-close="" style="padding:13px 18px">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="storeDataScript">
+const SITE_DATA = {"products":[{"id":1,"name":"بطاقة ستور بلايستيشن 20$","nameEn":"PlayStation Store $20 Card","category":"بطاقات وشحن","price":75,"desc":"تسليم فوري للكود الرقمي - الحساب الأمريكي.","descEn":"Instant digital code delivery - US account.","image":""},{"id":2,"name":"اشتراك بلس إكسترا - سنة","nameEn":"PS Plus Extra - 1 Year","category":"حسابات ألعاب","price":220,"desc":"وصول لمكتبة ضخمة من الألعاب الحصرية واللعب أونلاين.","descEn":"Access to a huge library of exclusive games and online play.","image":""},{"id":3,"name":"بطاقة شحن ستيم 50$","nameEn":"Steam Wallet $50 Card","category":"بطاقات وشحن","price":188,"desc":"كود شحن فوري لحساب ستيم العالمي بدون رسوم إضافية.","descEn":"Instant wallet top-up code for global Steam accounts.","image":""},{"id":4,"name":"حساب لعبة إلكترونية مميز","nameEn":"Premium Gaming Account","category":"حسابات ألعاب","price":149,"desc":"حساب جاهز بمستويات متقدمة وضمان تشغيل كامل.","descEn":"Ready account with progressed levels and full warranty.","image":""}],"reviews":[{"id":101,"name":"عبدالله السبيعي","nameEn":"Abdullah Al-Subaie","rating":5,"text":"سرعة في التسليم وتعامل راقي جداً، أنصح بالتعامل معهم!","textEn":"Fast delivery and very classy service, highly recommended!","date":"2026-12-10"},{"id":102,"name":"فهد الحربي","nameEn":"Fahad Al-Harbi","rating":5,"text":"أفضل متجر أسعارهم ممتازة والرد سريع على الواتساب.","textEn":"Best store, great prices and fast response on WhatsApp.","date":"2026-12-11"},{"id":103,"name":"نورة القحطاني","nameEn":"Noura Al-Qahtani","rating":5,"text":"وصل الكود في ثوانٍ معدودة واشتغل معي بدون أي مشكلة.","textEn":"Got the code in seconds and it worked smoothly.","date":"2026-12-10"},{"id":104,"name":"خالد الدوسري","nameEn":"Khaled Al-Dosari","rating":4,"text":"تجربة ممتازة جداً والأسعار منافسة مقارنة بغيرهم.","textEn":"Very good experience and competitive prices compared to others.","date":"2026-12-09"},{"id":105,"name":"سارة العتيبي","nameEn":"Sara Al-Otaibi","rating":5,"text":"أمان ومصداقية عالية، تعاملت معهم أكثر من مرة وكل مرة أفضل.","textEn":"High trust and reliability, dealt with them multiple times.","date":"2026-12-09"},{"id":106,"name":"محمد الشمري","nameEn":"Mohammed Al-Shammari","rating":5,"text":"الدعم الفني متعاون جداً وشرحوا لي كل شيء بوضوح.","textEn":"Support team is super helpful and explained everything clearly.","date":"2026-12-08"},{"id":107,"name":"ريم المطيري","nameEn":"Reem Al-Mutairi","rating":4,"text":"البطاقات أصلية وتسليمها سريع، متجر مرتب وسهل.","textEn":"Genuine cards and quick delivery, clean and easy store.","date":"2026-12-08"},{"id":108,"name":"عبدالرحمن الغامدي","nameEn":"Abdulrahman Al-Ghamdi","rating":5,"text":"ما توقعت السرعة هذي في إرسال الطلب، شكراً لكم.","textEn":"Did not expect such fast order delivery, thank you!","date":"2026-12-07"},{"id":109,"name":"هند الزهراني","nameEn":"Hind Al-Zahrani","rating":5,"text":"واجهة جميلة وتجربة شراء سلسة والأسعار مناسبة جداً.","textEn":"Nice interface, smooth buying experience and fair prices.","date":"2026-12-07"},{"id":110,"name":"سلطان العنزي","nameEn":"Sultan Al-Anzi","rating":3,"text":"المنتج ممتاز لكن تأخر الرد دقائق بسيطة وقت الذروة.","textEn":"Great product, though reply took a few minutes during peak.","date":"2026-12-06"},{"id":111,"name":"لمى المالكي","nameEn":"Lama Al-Malki","rating":5,"text":"من أفضل المتاجر الرقمية اللي تعاملت معها، ثقة وأمان.","textEn":"One of the best digital stores I have dealt with, trustworthy.","date":"2026-12-06"},{"id":112,"name":"ياسر الشهري","nameEn":"Yasser Al-Shehri","rating":5,"text":"شحنت حسابي بكل سهولة والسعر أوفر من أماكن كثيرة.","textEn":"Topped up my account easily and cheaper than many places.","date":"2026-12-05"},{"id":113,"name":"أروى السلمي","nameEn":"Arwa Al-Sulami","rating":4,"text":"خدمة رائعة وتنوع ممتاز في المنتجات الرقمية.","textEn":"Great service and nice variety of digital products.","date":"2026-12-05"},{"id":114,"name":"تركي الرشيدي","nameEn":"Turki Al-Rashidi","rating":5,"text":"تسليم فوري ومضمون 100%، أكيد راح أرجع أطلب مرة ثانية.","textEn":"Instant and 100% reliable delivery, will definitely order again.","date":"2026-12-04"},{"id":115,"name":"دانة الحسن","nameEn":"Dana Al-Hassan","rating":5,"text":"أسلوب محترم وسرعة استجابة، يعطيكم ألف عافية.","textEn":"Respectful attitude and quick response, much appreciated.","date":"2026-12-04"},{"id":116,"name":"ماجد السعيد","nameEn":"Majed Al-Saeed","rating":4,"text":"جودة عالية والتزام بالوعود، أنصح فيه بقوة.","textEn":"High quality and commitment to promises, strongly recommend.","date":"2026-12-03"},{"id":117,"name":"شهد المنصور","nameEn":"Shahad Al-Mansour","rating":5,"text":"أعجبني وضوح التفاصيل وسهولة التواصل مع المتجر.","textEn":"Loved the clear details and easy contact with the store.","date":"2026-12-03"},{"id":118,"name":"عمر البقمي","nameEn":"Omar Al-Baqmi","rating":5,"text":"بطاقة اشتغلت فوراً بدون أي مشاكل، متجر يعتمد عليه.","textEn":"Card worked right away with zero issues, dependable store.","date":"2026-12-02"},{"id":119,"name":"جود الخالدي","nameEn":"Joud Al-Khalidi","rating":4,"text":"أسعار طيبة وتعامل سريع، تجربة موفقة.","textEn":"Good prices and fast handling, successful experience.","date":"2026-12-02"},{"id":120,"name":"بندر الدليم","nameEn":"Bandar Al-Dulaim","rating":5,"text":"أفضل تعامل ووضوح في الأسعار، الله يبارك لكم.","textEn":"Best service and price clarity, wishing you all the best.","date":"2026-12-01"},{"id":121,"name":"روان العبدالله","nameEn":"Rawan Al-Abdullah","rating":5,"text":"سريعين جداً في الإنجاز ومصداقية واضحة.","textEn":"Very fast execution and clear credibility.","date":"2026-12-01"},{"id":122,"name":"سعد التميمي","nameEn":"Saad Al-Tamimi","rating":3,"text":"جيد جداً بشكل عام والمنتج مطابق للوصف تماماً.","textEn":"Very good overall and the product matches the description.","date":"2026-11-30"},{"id":123,"name":"غادة الهديب","nameEn":"Ghada Al-Hudaib","rating":5,"text":"متجر منظم وموثوق والخدمة تفوق التوقعات.","textEn":"Organized and trusted store, service exceeds expectations.","date":"2026-11-30"},{"id":124,"name":"فيصل الجعيد","nameEn":"Faisal Al-Juaid","rating":5,"text":"طلبت أكثر من منتج وكلها وصلت بسرعة وبجودة ممتازة.","textEn":"Ordered multiple items and all arrived fast in top shape.","date":"2026-11-29"},{"id":125,"name":"مها النفيعي","nameEn":"Maha Al-Nafiei","rating":4,"text":"تجربة مريحة جداً وسهلة من البداية للنهاية.","textEn":"Very comfortable and easy experience from start to finish.","date":"2026-11-29"},{"id":126,"name":"وليد الزيد","nameEn":"Waleed Al-Zaid","rating":5,"text":"ممتاز جداً والأسعار منطقية والرد سريع.","textEn":"Very good, reasonable prices and quick replies.","date":"2026-11-28"},{"id":127,"name":"أمل الصالح","nameEn":"Amal Al-Saleh","rating":5,"text":"حبيت سرعة التسليم واهتمامهم بأدق التفاصيل.","textEn":"Loved the fast delivery and attention to details.","date":"2026-11-28"},{"id":128,"name":"نايف الحمود","nameEn":"Naif Al-Hamoud","rating":4,"text":"متجر ممتاز وواضح، تعامل راقٍ وسريع.","textEn":"Great and clear store, classy and fast service.","date":"2026-11-27"},{"id":129,"name":"حصة المبارك","nameEn":"Hessa Al-Mubarak","rating":5,"text":"دايماً أرجع لـ VEXORA لأنهم مضمونين وسريعين.","textEn":"Always come back to VEXORA because they are reliable and fast.","date":"2026-11-27"},{"id":130,"name":"زياد الفهيد","nameEn":"Ziad Al-Fuhaid","rating":5,"text":"كل شيء مضبوط والخدمة ممتازة جداً.","textEn":"Everything is spot-on and the service is very good.","date":"2026-11-26"},{"id":131,"name":"نجلاء العلي","nameEn":"Najla Al-Ali","rating":4,"text":"تجربة إيجابية والمنتجات الرقمية أصلية.","textEn":"Positive experience and digital products are genuine.","date":"2026-11-26"},{"id":132,"name":"طلال الماجد","nameEn":"Talal Al-Majed","rating":5,"text":"سرعة وأمان وأسعار تنافسية فعلاً.","textEn":"Speed, safety, and truly competitive prices.","date":"2026-11-25"},{"id":133,"name":"إيمان الراشد","nameEn":"Iman Al-Rashed","rating":5,"text":"تعامل ممتاز وشرح واضح قبل وبعد الطلب.","textEn":"Excellent service and clear guidance before and after ordering.","date":"2026-11-25"},{"id":134,"name":"راكان السليمان","nameEn":"Rakan Al-Sulaiman","rating":4,"text":"جيد جداً وسريع في التسليم، شكراً لفريق العمل.","textEn":"Very good and fast delivery, thanks to the team.","date":"2026-11-24"},{"id":135,"name":"عبير الخضير","nameEn":"Abeer Al-Khudair","rating":5,"text":"أفضل متجر للبطاقات والاشتراكات بدون منازع.","textEn":"Best store for cards and subscriptions hands down.","date":"2026-11-24"}],"settings":{"whats":"","email":""},"customization":{"colors":{"bg":"#070b14","panel":"#101a2b","panel2":"#0c1422","blue":"#1688ff","cyan":"#39c6ff","text":"#f4f8ff","muted":"#9aabc3","line":"#22334c"},"usdRate":3.75,"visibility":{"products":true,"reviews":true,"reviewForm":true,"contact":true,"visitors":true,"features":true},"texts":{"ar":{},"en":{}}}};
+</script>
+
+<script>
+async function initRealVisitorCounter() {
+  const el = document.getElementById('visitorCount');
+  const sessionKey = 'vexora_session_counted';
+  const alreadyCounted = sessionStorage.getItem(sessionKey);
+
+  try {
+    const endpoint = alreadyCounted
+      ? 'https://api.counterapi.dev/v1/vexora_digital_store_live/visits'
+      : 'https://api.counterapi.dev/v1/vexora_digital_store_live/visits/up';
+    const res = await fetch(endpoint);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data.count === 'number') {
+        sessionStorage.setItem(sessionKey, '1');
+        el.textContent = data.count.toLocaleString('ar-SA');
+        return;
+      }
+    }
+  } catch (e) {}
+
+  let fallback = Number(localStorage.getItem('vexora_real_visits') || 0);
+  if (!alreadyCounted) {
+    fallback += 1;
+    localStorage.setItem('vexora_real_visits', fallback);
+    sessionStorage.setItem(sessionKey, '1');
+  }
+  el.textContent = (fallback || 1).toLocaleString('ar-SA');
+}
+
+initRealVisitorCounter();
+</script>
+
+<script>
+const $ = id => document.getElementById(id);
+const ADMIN_PASS = '99909';
+
+const DEFAULT_CUSTOM = JSON.parse(JSON.stringify(SITE_DATA.customization));
+let customization = JSON.parse(localStorage.getItem('vexora_customization') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CUSTOM));
+customization = {
+  colors: { ...DEFAULT_CUSTOM.colors, ...(customization.colors || {}) },
+  usdRate: Number(customization.usdRate) > 0 ? Number(customization.usdRate) : 3.75,
+  visibility: { ...DEFAULT_CUSTOM.visibility, ...(customization.visibility || {}) },
+  texts: {
+    ar: { ...(customization.texts?.ar || {}) },
+    en: { ...(customization.texts?.en || {}) }
+  }
+};
+
+function persistCustomization() {
+  localStorage.setItem('vexora_customization', JSON.stringify(customization));
+}
+
+function applyThemeAndVisibility() {
+  const c = customization.colors;
+  const root = document.documentElement;
+  root.style.setProperty('--bg', c.bg);
+  root.style.setProperty('--panel', c.panel);
+  root.style.setProperty('--panel2', c.panel2 || c.panel);
+  root.style.setProperty('--blue', c.blue);
+  root.style.setProperty('--cyan', c.cyan);
+  root.style.setProperty('--text', c.text);
+  root.style.setProperty('--muted', c.muted);
+  root.style.setProperty('--line', c.line || '#22334c');
+
+  const v = customization.visibility;
+  $('products').style.display = v.products ? '' : 'none';
+  $('reviews').style.display = v.reviews ? '' : 'none';
+  $('reviewFormCard').style.display = v.reviewForm ? '' : 'none';
+  $('contact').style.display = v.contact ? '' : 'none';
+  $('visitorsBox').style.display = v.visitors ? '' : 'none';
+  $('featuresBar').style.display = v.features ? '' : 'none';
+
+  document.querySelectorAll('a[href="#products"]').forEach(a => a.style.display = v.products ? '' : 'none');
+  document.querySelectorAll('a[href="#reviews"]').forEach(a => a.style.display = v.reviews ? '' : 'none');
+  document.querySelectorAll('a[href="#contact"]').forEach(a => a.style.display = v.contact ? '' : 'none');
+}
+
+const I18N = {
+  ar: {
+    dir: 'rtl', lang: 'ar', toggleText: 'EN',
+    title: 'VEXORA | منتجات رقمية',
+    navHome: 'الرئيسية', navProducts: 'المنتجات', navReviews: 'التعليقات', navContact: 'التواصل',
+    adminOpen: '⚙ الإدارة',
+    heroEyebrow: 'VEXORA DIGITAL STORE',
+    heroTitle: 'منتجات رقمية <span>VEXORA</span>',
+    heroDesc: 'وجهتك الأولى للحصول على أفضل المنتجات الرقمية، البطاقات، والاشتراكات بأعلى جودة وأسرع تسليم فوري.',
+    browseBtn: '🛍️ تصفح المنتجات', visitorsLabel: '👁️ الزائرين:',
+    feat1: '⚡ تسليم فوري ومضمون', feat2: '🛡️ موثوقية وأمان تام', feat3: '💎 أسعار تنافسية', feat4: '💬 دعم فني مباشر',
+    productsHeading: 'المنتجات المتاحة', productsSub: 'اختر المنتج لعرض تفاصيله والتواصل للاستفسار.',
+    searchPlaceholder: 'ابحث عن منتج...',
+    catAll: 'كل التصنيفات', catGames: 'ألعاب', catAccounts: 'حسابات ألعاب', catCards: 'بطاقات وشحن', catOther: 'أخرى',
+    catMap: { 'ألعاب': 'ألعاب', 'حسابات ألعاب': 'حسابات ألعاب', 'بطاقات وشحن': 'بطاقات وشحن', 'أخرى': 'أخرى' },
+    zoomHint: '🔍 عرض التفاصيل', detailsBtn: 'التفاصيل', inquireBtn: 'استفسر',
+    noProducts: 'لا توجد منتجات مطابقة حالياً.',
+    currency: 'ر.س',
+    reviewsHeading: 'آراء وتعليقات العملاء', reviewsSub: 'شاركنا تجربتك مع متجر VEXORA.',
+    revNamePlaceholder: 'اسمك الكريم', revTextPlaceholder: 'اكتب تعليقك أو رأيك هنا...', addReviewBtn: 'نشر التعليق',
+    noReviews: 'لا توجد تعليقات بعد. كن أول من يشارك رأيه!',
+    contactHeading: 'تواصل معنا', contactSub: 'للاستفسارات حول المنتجات والتوفر.',
+    contactDesc: 'يمكنك التواصل عبر واتساب أو البريد الإلكتروني مباشرة للاستفسار والطلب.',
+    whatsBtn: 'واتساب', mailBtn: 'البريد الإلكتروني',
+    rightsText: 'جميع الحقوق محفوظة.', footerStoreTag: 'متجر المنتجات الرقمية',
+    pdZoomTip: '🔍 اضغط على الصورة للتكبير / التصغير', pdDetailsLabel: '📋 تفاصيل المنتج',
+    pdDefaultDesc: 'لا توجد تفاصيل إضافية لهذا المنتج.',
+    pdOrderBtn: '💬 اطلب / استفسر عن المنتج الآن', pdCloseBtn: 'إغلاق',
+    toastFillReview: '⚠️ فضلاً اكتب اسمك وتعليقك أولاً.',
+    toastReviewAdded: '✅ شكراً لك! تم نشر تعليقك بنجاح.',
+    toastNoContact: '⚠️ أضف رقم واتساب أو بريد إلكتروني من لوحة الإدارة أولاً.',
+    inquiryPrefix: 'مرحباً، أريد الاستفسار عن:', priceLabel: 'السعر:', inquirySubjectPrefix: 'استفسار عن '
+  },
+  en: {
+    dir: 'ltr', lang: 'en', toggleText: 'عربي',
+    title: 'VEXORA | Digital Store',
+    navHome: 'Home', navProducts: 'Products', navReviews: 'Reviews', navContact: 'Contact',
+    adminOpen: '⚙ Admin',
+    heroEyebrow: 'VEXORA DIGITAL STORE',
+    heroTitle: '<span>VEXORA</span> Digital Products',
+    heroDesc: 'Your first destination for top digital products, gift cards, and subscriptions with fast delivery and great value.',
+    browseBtn: '🛍️ Browse Products', visitorsLabel: '👁️ Visitors:',
+    feat1: '⚡ Instant & Reliable Delivery', feat2: '🛡️ Trusted & Secure', feat3: '💎 Competitive Prices', feat4: '💬 Direct Support',
+    productsHeading: 'Available Products', productsSub: 'Select a product to view full details and inquire.',
+    searchPlaceholder: 'Search products...',
+    catAll: 'All Categories', catGames: 'Games', catAccounts: 'Game Accounts', catCards: 'Cards & Top-up', catOther: 'Other',
+    catMap: { 'ألعاب': 'Games', 'حسابات ألعاب': 'Game Accounts', 'بطاقات وشحن': 'Cards & Top-up', 'أخرى': 'Other' },
+    zoomHint: '🔍 View Details', detailsBtn: 'Details', inquireBtn: 'Inquire',
+    noProducts: 'No matching products found.',
+    currency: 'USD',
+    reviewsHeading: 'Customer Reviews', reviewsSub: 'Share your experience with VEXORA store.',
+    revNamePlaceholder: 'Your Name', revTextPlaceholder: 'Write your comment or review here...', addReviewBtn: 'Post Review',
+    noReviews: 'No reviews yet. Be the first to share your feedback!',
+    contactHeading: 'Contact Us', contactSub: 'For inquiries about products and availability.',
+    contactDesc: 'You can reach us via WhatsApp or email directly to order or ask questions.',
+    whatsBtn: 'WhatsApp', mailBtn: 'Email',
+    rightsText: 'All rights reserved.', footerStoreTag: 'Digital Products Store',
+    pdZoomTip: '🔍 Click image to zoom in / out', pdDetailsLabel: '📋 Product Details',
+    pdDefaultDesc: 'No additional details available for this product.',
+    pdOrderBtn: '💬 Order / Inquire Now', pdCloseBtn: 'Close',
+    toastFillReview: '⚠️ Please enter your name and review first.',
+    toastReviewAdded: '✅ Thank you! Your review has been posted.',
+    toastNoContact: '⚠️ Please add WhatsApp or email in Admin settings first.',
+    inquiryPrefix: 'Hello, I would like to inquire about:', priceLabel: 'Price:', inquirySubjectPrefix: 'Inquiry about '
+  }
+};
+
+let currentLang = localStorage.getItem('vexora_lang') || 'ar';
+function t() {
+  const base = I18N[currentLang] || I18N.ar;
+  const customTexts = customization.texts[currentLang] || {};
+  return { ...base, ...customTexts };
+}
+
+function formatPrice(sarPrice) {
+  const num = Number(sarPrice) || 0;
+  if (currentLang === 'en') {
+    const rate = Number(customization.usdRate) > 0 ? Number(customization.usdRate) : 3.75;
+    const usdVal = (num / rate).toFixed(2).replace(/\.00$/, '');
+    return `$${usdVal} USD`;
+  }
+  return `${num.toLocaleString('ar-SA')} ${t().currency}`;
+}
+
+function getLocalizedProductName(p) {
+  if (currentLang === 'en' && p.nameEn && p.nameEn.trim()) return p.nameEn.trim();
+  return p.name;
+}
+
+function getLocalizedProductDesc(p) {
+  if (currentLang === 'en' && p.descEn && p.descEn.trim()) return p.descEn.trim();
+  return p.desc;
+}
+
+function getLocalizedCategory(cat) {
+  const map = t().catMap || {};
+  return map[cat] || cat;
+}
+
+function getLocalizedReviewName(r) {
+  if (currentLang === 'en' && r.nameEn && r.nameEn.trim()) return r.nameEn.trim();
+  return r.name;
+}
+
+function getLocalizedReviewText(r) {
+  if (currentLang === 'en' && r.textEn && r.textEn.trim()) return r.textEn.trim();
+  return r.text;
+}
+
+function applyLanguage() {
+  applyThemeAndVisibility();
+  const dict = t();
+  document.documentElement.lang = dict.lang;
+  document.documentElement.dir = dict.dir;
+  document.title = dict.title;
+  $('langToggle').textContent = dict.toggleText;
+  $('navHome').textContent = dict.navHome;
+  $('navProducts').textContent = dict.navProducts;
+  $('navReviews').textContent = dict.navReviews;
+  $('navContact').textContent = dict.navContact;
+  $('adminOpen').textContent = dict.adminOpen;
+  $('heroEyebrow').textContent = dict.heroEyebrow;
+  $('heroTitle').innerHTML = dict.heroTitle;
+  $('heroDesc').textContent = dict.heroDesc;
+  $('browseProductsBtn').textContent = dict.browseBtn;
+  $('visitorsLabel').textContent = dict.visitorsLabel;
+  $('feat1').textContent = dict.feat1;
+  $('feat2').textContent = dict.feat2;
+  $('feat3').textContent = dict.feat3;
+  $('feat4').textContent = dict.feat4;
+  $('productsHeading').textContent = dict.productsHeading;
+  $('productsSub').textContent = dict.productsSub;
+  $('search').placeholder = dict.searchPlaceholder;
+  $('catAll').textContent = dict.catAll;
+  $('catGames').textContent = dict.catGames;
+  $('catAccounts').textContent = dict.catAccounts;
+  $('catCards').textContent = dict.catCards;
+  $('catOther').textContent = dict.catOther;
+  $('reviewsHeading').textContent = dict.reviewsHeading;
+  $('reviewsSub').textContent = dict.reviewsSub;
+  $('revName').placeholder = dict.revNamePlaceholder;
+  $('revText').placeholder = dict.revTextPlaceholder;
+  $('addReviewBtn').textContent = dict.addReviewBtn;
+  $('contactHeading').textContent = dict.contactHeading;
+  $('contactSub').textContent = dict.contactSub;
+  $('contactDesc').textContent = dict.contactDesc;
+  $('whatsLink').textContent = dict.whatsBtn;
+  $('mailLink').textContent = dict.mailBtn;
+  $('rightsText').textContent = dict.rightsText;
+  $('footerStoreTag').textContent = dict.footerStoreTag;
+  document.querySelector('.pd-zoom-tip').textContent = dict.pdZoomTip;
+  $('pdDetailsLabel').textContent = dict.pdDetailsLabel;
+  $('pdOrderBtn').textContent = dict.pdOrderBtn;
+  $('pdCloseBtn').textContent = dict.pdCloseBtn;
+  render();
+}
+
+$('langToggle').onclick = () => {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('vexora_lang', currentLang);
+  applyLanguage();
+};
+
+function openStoreSection(targetSelector) {
+  $('storeContent').classList.add('active');
+  const target = document.querySelector(targetSelector || '#products');
+  if (target) {
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+}
+
+$('browseProductsBtn').onclick = () => openStoreSection('#products');
+document.querySelectorAll('.store-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    openStoreSection(link.getAttribute('href'));
+  });
+});
+$('logoHome').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+$('navHome').onclick = e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function showToast(msg) {
+  const toastEl = $('toast');
+  toastEl.textContent = msg;
+  toastEl.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+}
+
+let products = JSON.parse(localStorage.getItem('vexora_products') || 'null') || SITE_DATA.products;
+let reviews = JSON.parse(localStorage.getItem('vexora_reviews') || 'null') || (SITE_DATA.reviews || []);
+let settings = JSON.parse(localStorage.getItem('vexora_settings') || 'null') || SITE_DATA.settings;
+let editingId = null, selectedImage = '';
+
+function persist() { localStorage.setItem('vexora_products', JSON.stringify(products)); }
+function persistReviews() { localStorage.setItem('vexora_reviews', JSON.stringify(reviews)); }
+function safeText(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function placeholder() {
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="100%" height="100%" fill="#101f33"/><text x="50%" y="50%" fill="#62baff" font-size="38" text-anchor="middle" dominant-baseline="middle" font-family="Arial">VEXORA</text></svg>');
+}
+
+$('addReviewBtn').onclick = () => {
+  const name = $('revName').value.trim();
+  const rating = Number($('revRating').value) || 5;
+  const text = $('revText').value.trim();
+  if (!name || !text) {
+    showToast(t().toastFillReview);
+    return;
+  }
+  const date = new Date().toISOString().split('T')[0];
+  reviews.unshift({ id: Date.now(), name, nameEn: name, rating, text, textEn: text, date });
+  persistReviews();
+  renderReviews();
+  $('revName').value = '';
+  $('revText').value = '';
+  showToast(t().toastReviewAdded);
+};
+
+function renderReviews() {
+  const dict = t();
+  $('reviewsGrid').innerHTML = reviews.length ? reviews.map(r => `
+    <article class="review-card">
+      <div>
+        <div class="review-head">
+          <strong>${safeText(getLocalizedReviewName(r))}</strong>
+          <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 10px">${safeText(getLocalizedReviewText(r))}</p>
+      </div>
+      <div class="small">${safeText(r.date || '')}</div>
+    </article>
+  `).join('') : `<div class="empty">${dict.noReviews}</div>`;
+}
+
+function render() {
+  const dict = t();
+  const q = $('search').value.trim().toLowerCase(), cat = $('category').value;
+  const list = products.filter(p => {
+    const matchesCat = !cat || p.category === cat;
+    const searchable = `${p.name} ${p.nameEn || ''} ${p.desc} ${p.descEn || ''}`.toLowerCase();
+    return matchesCat && (!q || searchable.includes(q));
+  });
+  $('productsGrid').innerHTML = list.length ? list.map(p => {
+    const pTitle = getLocalizedProductName(p);
+    const pDesc = getLocalizedProductDesc(p);
+    const pCat = getLocalizedCategory(p.category);
+    return `
+    <article class="product">
+      <div class="img-box" onclick="openProductDetail(${p.id})" title="${dict.zoomHint}">
+        <img src="${p.image || placeholder()}" alt="${safeText(pTitle)}">
+        <span class="img-zoom-hint">${dict.zoomHint}</span>
+      </div>
+      <div class="product-body">
+        <span class="tag">${safeText(pCat)}</span>
+        <h3 onclick="openProductDetail(${p.id})">${safeText(pTitle)}</h3>
+        <div class="desc">${safeText(pDesc)}</div>
+        <div class="price-row">
+          <span class="price">${formatPrice(p.price)}</span>
+          <div class="card-actions">
+            <button class="btn secondary" style="padding:9px 12px;font-size:13px" onclick="openProductDetail(${p.id})">${dict.detailsBtn}</button>
+            <button class="btn" style="padding:9px 14px;font-size:13.5px" onclick="contactProduct(${p.id})">${dict.inquireBtn}</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+  }).join('') : `<div class="empty">${dict.noProducts}</div>`;
+
+  $('whatsLink').href = settings.whats ? 'https://wa.me/' + settings.whats.replace(/\D/g, '') : '#';
+  $('mailLink').href = settings.email ? 'mailto:' + encodeURIComponent(settings.email) : '#';
+  $('whatsLink').style.opacity = settings.whats ? '1' : '.5';
+  $('mailLink').style.opacity = settings.email ? '1' : '.5';
+  renderReviews();
+}
+
+window.openProductDetail = id => {
+  const dict = t();
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const imgEl = $('pdImg');
+  imgEl.classList.remove('zoomed');
+  imgEl.src = p.image || placeholder();
+  imgEl.alt = getLocalizedProductName(p);
+  $('pdCategory').textContent = getLocalizedCategory(p.category);
+  $('pdTitle').textContent = getLocalizedProductName(p);
+  $('pdPrice').textContent = formatPrice(p.price);
+  $('pdDesc').textContent = getLocalizedProductDesc(p) || dict.pdDefaultDesc;
+  $('pdOrderBtn').onclick = () => contactProduct(p.id);
+  openOverlay('productDetailOverlay');
+};
+
+$('pdImg').onclick = () => {
+  $('pdImg').classList.toggle('zoomed');
+};
+
+window.contactProduct = id => {
+  const dict = t();
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const pName = getLocalizedProductName(p);
+  const msg = `${dict.inquiryPrefix} ${pName} — ${dict.priceLabel} ${formatPrice(p.price)}`;
+  if (settings.whats) {
+    window.open('https://wa.me/' + settings.whats.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank');
+  } else if (settings.email) {
+    location.href = 'mailto:' + settings.email + '?subject=' + encodeURIComponent(dict.inquirySubjectPrefix + pName) + '&body=' + encodeURIComponent(msg);
+  } else {
+    showToast(dict.toastNoContact);
+  }
+};
+
+function openOverlay(id) { $(id).style.display = 'flex'; }
+function closeOverlays() { $('loginOverlay').style.display = 'none'; $('adminOverlay').style.display = 'none'; $('productDetailOverlay').style.display = 'none'; $('pdImg').classList.remove('zoomed'); }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeOverlays);
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOverlays(); }));
+
+document.querySelectorAll('.admin-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const targetTab = btn.dataset.tab;
+    document.querySelectorAll('.admin-tab-panel').forEach(panel => {
+      panel.style.display = panel.id === targetTab ? '' : 'none';
+    });
+  });
+});
+
+$('adminOpen').onclick = () => { $('adminPassword').value = ''; $('loginError').textContent = ''; openOverlay('loginOverlay'); };
+$('loginBtn').onclick = () => {
+  const enteredPass = String($('adminPassword').value || '').trim();
+  if (enteredPass === ADMIN_PASS) {
+    $('loginOverlay').style.display = 'none';
+    loadAdmin();
+    openOverlay('adminOverlay');
+  } else {
+    $('loginError').textContent = 'كلمة المرور غير صحيحة.';
+  }
+};
+$('adminPassword').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+
+function fillCustomizeForm() {
+  const c = customization.colors;
+  $('colBg').value = c.bg;
+  $('colPanel').value = c.panel;
+  $('colBlue').value = c.blue;
+  $('colCyan').value = c.cyan;
+  $('colText').value = c.text;
+  $('colMuted').value = c.muted;
+  $('usdRateInput').value = customization.usdRate;
+
+  const v = customization.visibility;
+  $('visProducts').checked = v.products !== false;
+  $('visReviews').checked = v.reviews !== false;
+  $('visReviewForm').checked = v.reviewForm !== false;
+  $('visContact').checked = v.contact !== false;
+  $('visVisitors').checked = v.visitors !== false;
+  $('visFeatures').checked = v.features !== false;
+
+  const arT = { ...I18N.ar, ...(customization.texts.ar || {}) };
+  const enT = { ...I18N.en, ...(customization.texts.en || {}) };
+  $('txtHeroTitleAr').value = arT.heroTitle || '';
+  $('txtHeroTitleEn').value = enT.heroTitle || '';
+  $('txtHeroDescAr').value = arT.heroDesc || '';
+  $('txtHeroDescEn').value = enT.heroDesc || '';
+  $('txtProductsHeadAr').value = arT.productsHeading || '';
+  $('txtProductsHeadEn').value = enT.productsHeading || '';
+  $('txtContactHeadAr').value = arT.contactHeading || '';
+  $('txtContactHeadEn').value = enT.contactHeading || '';
+  $('txtContactDescAr').value = arT.contactDesc || '';
+  $('txtContactDescEn').value = enT.contactDesc || '';
+}
+
+function loadAdmin() {
+  renderAdmin();
+  renderAdminReviews();
+  fillCustomizeForm();
+  $('settingWhats').value = settings.whats;
+  $('settingEmail').value = settings.email;
+}
+
+function renderAdmin() {
+  $('adminList').innerHTML = products.map(p => `
+    <div class="admin-item">
+      <span>${safeText(p.name)} — ${Number(p.price)} ر.س</span>
+      <span>
+        <button class="btn secondary" onclick="editProduct(${p.id})">تعديل</button>
+        <button class="btn danger" onclick="deleteProduct(${p.id})">حذف</button>
+      </span>
+    </div>
+  `).join('') || '<p class="small">لا توجد منتجات.</p>';
+}
+
+function renderAdminReviews() {
+  $('adminReviewsCount').textContent = reviews.length;
+  $('adminReviewsList').innerHTML = reviews.map(r => `
+    <div class="admin-item">
+      <span><b>${safeText(r.name)}</b> (${r.rating}★): ${safeText(r.text.slice(0, 45))}...</span>
+      <button class="btn danger" onclick="deleteReview(${r.id})">حذف</button>
+    </div>
+  `).join('') || '<p class="small">لا توجد تعليقات.</p>';
+}
+
+$('deleteAllProductsBtn').onclick = () => {
+  if (!products.length) { showToast('لا توجد منتجات لحذفها.'); return; }
+  products = [];
+  persist();
+  render();
+  renderAdmin();
+  resetForm();
+  showToast('🗑️ تم حذف جميع المنتجات بنجاح');
+};
+
+$('deleteAllReviewsBtn').onclick = () => {
+  if (!reviews.length) { showToast('لا توجد تعليقات لحذفها.'); return; }
+  reviews = [];
+  persistReviews();
+  renderReviews();
+  renderAdminReviews();
+  showToast('🗑️ تم حذف جميع التعليقات بنجاح');
+};
+
+$('saveCustomizationsBtn').onclick = () => {
+  const newRate = Number($('usdRateInput').value);
+  customization = {
+    colors: {
+      bg: $('colBg').value,
+      panel: $('colPanel').value,
+      panel2: $('colPanel').value,
+      blue: $('colBlue').value,
+      cyan: $('colCyan').value,
+      text: $('colText').value,
+      muted: $('colMuted').value,
+      line: customization.colors.line || '#22334c'
+    },
+    usdRate: Number.isFinite(newRate) && newRate > 0 ? newRate : 3.75,
+    visibility: {
+      products: $('visProducts').checked,
+      reviews: $('visReviews').checked,
+      reviewForm: $('visReviewForm').checked,
+      contact: $('visContact').checked,
+      visitors: $('visVisitors').checked,
+      features: $('visFeatures').checked
+    },
+    texts: {
+      ar: {
+        heroTitle: $('txtHeroTitleAr').value.trim() || I18N.ar.heroTitle,
+        heroDesc: $('txtHeroDescAr').value.trim() || I18N.ar.heroDesc,
+        productsHeading: $('txtProductsHeadAr').value.trim() || I18N.ar.productsHeading,
+        contactHeading: $('txtContactHeadAr').value.trim() || I18N.ar.contactHeading,
+        contactDesc: $('txtContactDescAr').value.trim() || I18N.ar.contactDesc
+      },
+      en: {
+        heroTitle: $('txtHeroTitleEn').value.trim() || I18N.en.heroTitle,
+        heroDesc: $('txtHeroDescEn').value.trim() || I18N.en.heroDesc,
+        productsHeading: $('txtProductsHeadEn').value.trim() || I18N.en.productsHeading,
+        contactHeading: $('txtContactHeadEn').value.trim() || I18N.en.contactHeading,
+        contactDesc: $('txtContactDescEn').value.trim() || I18N.en.contactDesc
+      }
+    }
+  };
+  persistCustomization();
+  applyLanguage();
+  showToast('✅ تم حفظ وتطبيق جميع تعديلات المتجر');
+};
+
+$('resetCustomizationsBtn').onclick = () => {
+  customization = JSON.parse(JSON.stringify(DEFAULT_CUSTOM));
+  persistCustomization();
+  fillCustomizeForm();
+  applyLanguage();
+  showToast('↩️ تم استعادة الإعدادات الافتراضية');
+};
+
+window.deleteReview = id => {
+  reviews = reviews.filter(r => r.id !== id);
+  persistReviews();
+  renderReviews();
+  renderAdminReviews();
+  showToast('🗑️ تم حذف التعليق');
+};
+
+function resetForm() {
+  editingId = null;
+  selectedImage = '';
+  $('pName').value = '';
+  $('pNameEn').value = '';
+  $('pCategory').value = 'ألعاب';
+  $('pPrice').value = '';
+  $('pDesc').value = '';
+  $('pDescEn').value = '';
+  $('pImageFile').value = '';
+  $('imagePreview').src = '';
+  $('imagePreview').style.display = 'none';
+  $('saveProduct').textContent = 'حفظ المنتج';
+}
+$('clearForm').onclick = resetForm;
+
+$('pImageFile').onchange = () => {
+  const f = $('pImageFile').files[0];
+  if (!f) return;
+  if (!f.type.startsWith('image/')) { showToast('اختر ملف صورة فقط.'); return; }
+  if (f.size > 5 * 1024 * 1024) { showToast('حجم الصورة أكبر من 5 ميغابايت.'); $('pImageFile').value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 800 / img.width, 800 / img.height);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      selectedImage = canvas.toDataURL('image/jpeg', .75);
+      $('imagePreview').src = selectedImage;
+      $('imagePreview').style.display = 'block';
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+};
+
+$('saveProduct').onclick = () => {
+  const name = $('pName').value.trim(), price = Number($('pPrice').value);
+  if (!name || $('pPrice').value === '' || !Number.isFinite(price) || price < 0) {
+    showToast('⚠️ اكتب اسم المنتج وسعراً صحيحاً.');
+    return;
+  }
+  const old = products.find(p => p.id === editingId);
+  const item = {
+    id: editingId || Date.now(),
+    name,
+    nameEn: $('pNameEn').value.trim() || (old ? old.nameEn || '' : ''),
+    category: $('pCategory').value,
+    price,
+    desc: $('pDesc').value.trim(),
+    descEn: $('pDescEn').value.trim() || (old ? old.descEn || '' : ''),
+    image: selectedImage || (old ? old.image : '')
+  };
+  if (editingId) products = products.map(p => p.id === editingId ? item : p);
+  else products.unshift(item);
+  persist();
+  render();
+  renderAdmin();
+  resetForm();
+  showToast('✅ تم حفظ المنتج بنجاح');
+};
+
+window.editProduct = id => {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  $('pName').value = p.name;
+  $('pNameEn').value = p.nameEn || '';
+  $('pCategory').value = p.category;
+  $('pPrice').value = p.price;
+  $('pDesc').value = p.desc;
+  $('pDescEn').value = p.descEn || '';
+  selectedImage = p.image || '';
+  $('imagePreview').src = selectedImage || '';
+  $('imagePreview').style.display = selectedImage ? 'block' : 'none';
+  $('saveProduct').textContent = 'حفظ التعديلات';
+};
+
+window.deleteProduct = id => {
+  products = products.filter(p => p.id !== id);
+  persist();
+  render();
+  renderAdmin();
+  if (editingId === id) resetForm();
+  showToast('🗑️ تم حذف المنتج');
+};
+
+$('saveSettings').onclick = () => {
+  settings = { whats: $('settingWhats').value.trim(), email: $('settingEmail').value.trim() };
+  localStorage.setItem('vexora_settings', JSON.stringify(settings));
+  render();
+  showToast('✅ تم حفظ بيانات التواصل');
+};
+
+$('downloadSiteBtn').onclick = () => {
+  closeOverlays();
+  setTimeout(() => {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[data-bard-client-injected], iframe[id^="I0_"], script[src*="apis.google.com"]').forEach(el => el.remove());
+    clone.setAttribute('lang', 'ar');
+    clone.setAttribute('dir', 'rtl');
+    const storeEl = clone.querySelector('#storeContent');
+    if (storeEl) storeEl.classList.remove('active');
+    const fullHtml = '<!doctype html>\n' + clone.outerHTML;
+    const newDataBlock = `<script id="storeDataScript">\nconst SITE_DATA = ${JSON.stringify({ products, reviews, settings, customization })};\n<\/script>`;
+    const updatedHtml = fullHtml.replace(/<script id="storeDataScript">[\s\S]*?<\/script>/, newDataBlock);
+    const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    showToast('🎉 تم تحميل ملف index.html النظيف والجاهز للنشر!');
+  }, 150);
+};
+
+$('logoutBtn').onclick = closeOverlays;
+$('search').oninput = render;
+$('category').onchange = render;
+$('year').textContent = new Date().getFullYear();
+applyLanguage();
+</script>
+
+</body></html>
