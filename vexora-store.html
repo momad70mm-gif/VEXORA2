@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>VEXORA | متجر المنتجات الرقمية</title>
+<style>
+:root{
+  --bg:#070b14;
+  --panel:#101a2b;
+  --panel2:#0c1422;
+  --blue:#1688ff;
+  --cyan:#39c6ff;
+  --text:#f4f8ff;
+  --muted:#9aabc3;
+  --line:#22334c;
+  --ok:#10b981;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  margin:0;
+  overflow-x:hidden;
+  background:radial-gradient(circle at 80% -10%,color-mix(in srgb,var(--blue) 28%,transparent) 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,92%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
+.logo{font-size:clamp(20px,3vw,26px);font-weight:900;letter-spacing:2px;cursor:pointer}
+.logo span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:9px;font-size:14px;font-weight:600;transition:.2s}
+nav a:hover{color:var(--text);background:color-mix(in srgb,var(--panel) 85%,transparent)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.btn{
+  border:0;border-radius:12px;padding:10px 16px;color:#fff;
+  background:linear-gradient(120deg,var(--blue),color-mix(in srgb,var(--blue) 60%,#000));
+  font-weight:750;box-shadow:0 8px 24px color-mix(in srgb,var(--blue) 28%,transparent);
+  transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary{background:var(--panel);box-shadow:none;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:var(--bad);box-shadow:none;color:#fff}
+.btn.success{background:var(--ok);box-shadow:none;color:#fff}
+.badge-count{
+  background:var(--cyan);color:#06101d;font-weight:900;font-size:12px;
+  padding:2px 7px;border-radius:99px;line-height:1.2;
+}
+
+.hero{min-height:calc(100vh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 0;text-align:center;position:relative}
+.hero-glow{position:absolute;width:min(580px,92vw);height:320px;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 22%,transparent) 0%,transparent 70%);pointer-events:none;z-index:-1}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12.5px;background:color-mix(in srgb,var(--panel) 85%,var(--blue) 15%);border:1px solid var(--line);padding:6px 16px;border-radius:99px;display:inline-block}
+.hero h1{font-size:clamp(32px,6.2vw,62px);line-height:1.15;margin:18px 0 14px;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 28px;line-height:1.85;font-size:clamp(14.5px,2vw,17px)}
+.hero-cta-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-hero{padding:14px 28px;font-size:16px;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:920px;margin-top:34px}
+.stat{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);padding:13px 14px;border-radius:14px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:7px}
+
+.section{padding:48px 0 60px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+.section h2{font-size:clamp(22px,3.5vw,30px);margin:0}
+.section-head p{color:var(--muted);margin:6px 0 0;font-size:14px}
+
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.toolbar input{flex:1;min-width:220px}
+.category-select{max-width:220px;width:100%}
+.field{
+  width:100%;padding:11px 14px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:11px;color:var(--text);outline:none;transition:.2s;
+}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}
+.field-label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+
+.dropzone{
+  border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;
+  background:var(--panel);transition:.2s;cursor:pointer;
+}
+.dropzone:hover,.dropzone.dragover{border-color:var(--cyan);background:color-mix(in srgb,var(--panel) 75%,var(--blue) 25%)}
+.preview-thumb{max-width:240px;max-height:150px;border-radius:10px;border:1px solid var(--line);margin-top:10px;display:block;margin-inline:auto;object-fit:cover}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.product{
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:.25s ease;display:flex;flex-direction:column;height:100%;
+}
+.product:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 16px 34px #0006}
+.img-box{width:100%;aspect-ratio:16/10;background:var(--panel2);overflow:hidden;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.product img{width:100%;height:100%;object-fit:cover;display:block}
+.product-body{padding:17px;display:flex;flex-direction:column;flex:1}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{color:var(--cyan);background:color-mix(in srgb,var(--panel) 75%,var(--blue) 25%);border:1px solid var(--line);padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700}
+.stock-pill{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:20px}
+.stock-ok{background:#10b98122;color:#34d399;border:1px solid #10b98155}
+.stock-out{background:#ef444422;color:#f87171;border:1px solid #ef444455}
+.product h3{margin:11px 0 7px;font-size:18px;line-height:1.4;cursor:pointer}
+.product h3:hover{color:var(--cyan)}
+.desc{color:var(--muted);font-size:13.5px;line-height:1.75;flex:1;margin-bottom:14px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);margin-top:auto}
+.price{font-size:18px;font-weight:900;color:var(--cyan)}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{grid-column:1/-1;text-align:center;padding:42px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+
+.review-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.stars{color:#fbbf24;letter-spacing:1.5px;font-size:14px}
+.lang-tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--cyan)}
+
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px;margin-bottom:10px;flex-wrap:wrap}
+.qty-box{display:inline-flex;align-items:center;gap:8px}
+.qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:800}
+
+.overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.overlay.open{display:flex}
+.modal{width:min(860px,100%);max-height:90vh;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 25px 80px #0009}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.modal-head h2{margin:0;font-size:21px}
+.close-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.admin-tab.active{background:linear-gradient(120deg,var(--blue),color-mix(in srgb,var(--blue) 60%,#000));color:#fff;border-color:transparent}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:11px;border-radius:11px;margin-top:8px}
+.small{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;right:20px;max-width:calc(100vw - 40px);background:var(--panel);border:1px solid var(--cyan);color:var(--text);padding:12px 18px;border-radius:12px;z-index:70;box-shadow:0 10px 30px #0008;display:none;font-size:14px}
+
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  nav{display:none}
+  .grid{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo" id="storeLogo" onclick="location.href='#home'">VEX<span>ORA</span></div>
+    <nav>
+      <a href="#home" data-i18n="navHome">الرئيسية</a>
+      <a href="#products" data-i18n="navProducts">المنتجات</a>
+      <a href="#contact" data-i18n="navContact">التواصل</a>
+    </nav>
+    <div class="header-actions">
+      <select id="currencySelect" class="field" style="width:auto;padding:8px 10px">
+        <option value="SAR">SAR (ر.س)</option>
+        <option value="USD">USD ($)</option>
+      </select>
+      <button class="btn secondary" id="langBtn">EN</button>
+      <button class="btn secondary" id="openCartBtn">
+        🛒 <span data-i18n="cart">السلة</span>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+      <button class="btn secondary" id="openAdminBtn" data-i18n="admin">⚙ الإدارة</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="home">
+    <div class="hero-glow"></div>
+    <div class="eyebrow" id="heroEyebrow">VEXORA DIGITAL STORE</div>
+    <h1><span data-i18n="heroTitle">منتجات رقمية</span> <span id="heroBrandSpan">VEXORA</span></h1>
+    <p id="heroDescText" data-i18n="heroDesc">متجر إلكتروني للمنتجات والحسابات الرقمية بأسعار واضحة، متابعة فورية للمخزون، ونظام طلبات منظم.</p>
+    <div class="hero-cta-row">
+      <a class="btn btn-hero" href="#products" data-i18n="browse">🛍️ تصفح المنتجات</a>
+      <button class="btn secondary btn-hero" id="heroCartBtn" data-i18n="viewCart">🛒 عرض السلة وإتمام الطلب</button>
+    </div>
+    <div class="stats">
+      <div class="stat" data-i18n="feat1">⚡ تسليم سريع ومنظم</div>
+      <div class="stat" data-i18n="feat2">🛡️ تحقق واضح قبل التسليم</div>
+      <div class="stat">👁️ <span data-i18n="visitorsLabel">الزوار:</span> <strong id="visitorsCount">1</strong></div>
+      <div class="stat">📦 <span data-i18n="ordersLabel">الطلبات:</span> <strong id="ordersStat">0</strong></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="products">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="productsHeading">المنتجات المتاحة</h2>
+        <p data-i18n="productsSub">اضغط على أي منتج لعرض صورته وتفاصيله وآراء العملاء العرب والأجانب.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" class="field" placeholder="ابحث باسم المنتج أو الوصف...">
+      <select id="categoryFilter" class="field category-select">
+        <option value="">كل التصنيفات</option>
+        <option value="ألعاب">ألعاب</option>
+        <option value="حسابات ألعاب">حسابات ألعاب</option>
+        <option value="بطاقات وشحن">بطاقات وشحن</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+      <select id="stockFilter" class="field category-select">
+        <option value="all">كل الحالات</option>
+        <option value="available">متوفر فقط</option>
+      </select>
+    </div>
+    <div class="grid" id="productsGrid"></div>
+  </section>
+
+  <section class="section wrap" id="contact">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="contactHeading">قنوات التواصل</h2>
+        <p data-i18n="contactSub">تواصل معنا عبر الأرقام أو البريد الإلكتروني المعتمد.</p>
+      </div>
+    </div>
+    <div class="grid" id="contactsGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> <span id="footerBrand">VEXORA</span> — <span data-i18n="rights">جميع الحقوق محفوظة</span></div>
+    <div class="small" data-i18n="footerTag">متجر رقمي متكامل</div>
+  </div>
+</footer>
+
+<!-- Product Detail + Reviews Modal -->
+<div class="overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="detailTitle"></h2>
+      <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+    </div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="cartHeading">🛒 سلة المشتريات وإتمام الطلب</h2>
+      <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+    </div>
+    <div id="cartItemsBox"></div>
+    <div id="checkoutBox" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <strong data-i18n="totalLabel">الإجمالي:</strong>
+        <strong class="price" id="cartTotalText">0 ر.س</strong>
+      </div>
+      <form id="checkoutForm" class="formgrid">
+        <div>
+          <label class="field-label" data-i18n="nameLabel">اسم العميل *</label>
+          <input id="custName" class="field" required>
+        </div>
+        <div>
+          <label class="field-label" data-i18n="contactFieldLabel">رقم الجوال أو حساب التواصل *</label>
+          <input id="custContact" class="field" required>
+        </div>
+        <div class="full">
+          <label class="field-label" data-i18n="notesLabel">ملاحظات إضافية</label>
+          <textarea id="custNotes" class="field" rows="2"></textarea>
+        </div>
+        <div class="full actions">
+          <button type="submit" class="btn success" data-i18n="confirmOrder">✅ تأكيد الطلب</button>
+          <button type="button" class="btn secondary" id="clearCartBtn" data-i18n="clearCart">تفريغ السلة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="overlay" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="adminPanelTitle">⚙ لوحة التحكم</h2>
+      <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+    </div>
+
+    <div id="adminLoginView">
+      <label class="field-label" data-i18n="passLabel">رمز الدخول</label>
+      <input id="adminPassInput" type="password" class="field" autocomplete="off">
+      <div class="actions">
+        <button class="btn" id="adminLoginBtn" data-i18n="loginBtn">دخول</button>
+      </div>
+    </div>
+
+    <div id="adminPanelView" style="display:none">
+      <div class="admin-tabs">
+        <button class="btn secondary admin-tab active" data-tab="tabProducts">المنتجات والصور</button>
+        <button class="btn secondary admin-tab" data-tab="tabDesign">الألوان وتفاصيل المتجر</button>
+        <button class="btn secondary admin-tab" data-tab="tabContacts">التواصل (أرقام وبريد)</button>
+        <button class="btn secondary admin-tab" data-tab="tabOrders">الطلبات (<span id="adminOrdersBadge">0</span>)</button>
+      </div>
+
+      <!-- Tab 1: Products + File Image Upload -->
+      <div id="tabProducts">
+        <form id="productForm" class="formgrid">
+          <input type="hidden" id="editProdId">
+          <div>
+            <label class="field-label">اسم المنتج *</label>
+            <input id="pName" class="field" required placeholder="مثال: Kts">
+          </div>
+          <div>
+            <label class="field-label">التصنيف</label>
+            <select id="pCategory" class="field">
+              <option value="ألعاب">ألعاب</option>
+              <option value="حسابات ألعاب">حسابات ألعاب</option>
+              <option value="بطاقات وشحن">بطاقات وشحن</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">السعر بالريال (SAR) *</label>
+            <input id="pPrice" type="number" step="0.5" min="0" class="field" required placeholder="820">
+          </div>
+          <div>
+            <label class="field-label">الكمية المتوفرة *</label>
+            <input id="pStock" type="number" min="0" class="field" required value="1">
+          </div>
+
+          <div class="full">
+            <label class="field-label">إضافة صورة من الجهاز (ضغط أو سحب وإفلات)</label>
+            <div class="dropzone" id="imageDropzone">
+              <div>🖼️ اضغط لاختيار صورة من جهازك أو اسحب الصورة وأفلتها هنا</div>
+              <div class="small">يتم تجهيز الصورة تلقائياً لتعمل بسلاسة داخل المتجر</div>
+              <input type="file" id="pImageFile" accept="image/*" style="display:none">
+              <img id="pImagePreview" class="preview-thumb" style="display:none" alt="معاينة الصورة">
+              <div class="actions" style="justify-content:center;margin-top:10px" id="removeImgWrap">
+                <button type="button" class="btn secondary" id="removeImageBtn">إزالة الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="full">
+            <label class="field-label">الوصف والتفاصيل</label>
+            <textarea id="pDesc" class="field" rows="3" placeholder="اكتب تفاصيل المنتج أو الحساب بوضوح..."></textarea>
+          </div>
+
+          <div class="full actions">
+            <button type="submit" class="btn success" id="saveProdBtn">حفظ المنتج</button>
+            <button type="button" class="btn secondary" id="resetProdFormBtn">إلغاء التعديل</button>
+            <button type="button" class="btn" id="exportStandaloneHtmlBtn">⬇️ تصدير نسخة HTML بالصور للنشر</button>
+          </div>
+        </form>
+        <div id="adminProductsList"></div>
+      </div>
+
+      <!-- Tab 2: Colors & Store Details -->
+      <div id="tabDesign" style="display:none">
+        <div class="formgrid">
+          <div>
+            <label class="field-label">اسم المتجر</label>
+            <input id="cfgBrandName" class="field">
+          </div>
+          <div>
+            <label class="field-label">الشارة العلوية (Eyebrow)</label>
+            <input id="cfgEyebrow" class="field">
+          </div>
+          <div class="full">
+            <label class="field-label">وصف المتجر الرئيسي</label>
+            <textarea id="cfgHeroDesc" class="field" rows="2"></textarea>
+          </div>
+          <div>
+            <label class="field-label">لون الخلفية الأساسي</label>
+            <input id="cfgBg" type="color" class="field" style="height:44px;padding:4px">
+          </div>
+          <div>
+            <label class="field-label">لون البطاقات</label>
+            <input id="cfgPanel" type="color" class="field" style="height:44px;padding:4px">
+          </div>
+          <div>
+            <label class="field-label">اللون الأزرق الأساسي</label>
+            <input id="cfgBlue" type="color" class="field" style="height:44px;padding:4px">
+          </div>
+          <div>
+            <label class="field-label">اللون السماوي المميز</label>
+            <input id="cfgCyan" type="color" class="field" style="height:44px;padding:4px">
+          </div>
+          <div>
+            <label class="field-label">سعر صرف الدولار (USD)</label>
+            <input id="cfgUsdRate" type="number" step="0.01" min="1" class="field">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn success" id="saveDesignBtn">حفظ الألوان والتفاصيل</button>
+          <button class="btn secondary" id="resetDesignBtn">استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Contacts -->
+      <div id="tabContacts" style="display:none">
+        <form id="contactForm" class="formgrid">
+          <div>
+            <label class="field-label">النوع</label>
+            <select id="cType" class="field">
+              <option value="رقم هاتف / واتساب">رقم هاتف / واتساب</option>
+              <option value="بريد إلكتروني">بريد إلكتروني</option>
+              <option value="حساب تواصل">حساب تواصل</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">العنوان أو الاسم *</label>
+            <input id="cLabel" class="field" required placeholder="مثال: الدعم الفني أو البريد الرسمي">
+          </div>
+          <div class="full">
+            <label class="field-label">الرقم أو البريد الإلكتروني *</label>
+            <input id="cValue" class="field" required placeholder="مثال: +966500000000 أو support@vexora.store">
+          </div>
+          <div class="full actions">
+            <button type="submit" class="btn success">إضافة وسيلة تواصل</button>
+          </div>
+        </form>
+        <div id="adminContactsList"></div>
+      </div>
+
+      <!-- Tab 4: Orders -->
+      <div id="tabOrders" style="display:none">
+        <div id="adminOrdersList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="embeddedDataScript">
+const EMBEDDED_STATE = null;
+</script>
+
+<script>
+const ADMIN_SECRET = ['9','9','9','0'].join('');
+
+const DEFAULT_PRODUCTS = [
+  {
+    id: 1797107994946,
+    name: 'Kts',
+    category: 'ألعاب',
+    price: 820,
+    stock: 1,
+    desc: 'حساب مميز يتضمن عناصر نادرة ومحتوى جاهز للاستخدام الفوري.',
+    image: ''
+  },
+  {
+    id: 1797107911049,
+    name: 'Dream',
+    category: 'حسابات ألعاب',
+    price: 937.5,
+    stock: 1,
+    desc: 'حساب متكامل بإضافات مميزة وتفاصيل واضحة عند فتح المنتج.',
+    image: ''
+  },
+  {
+    id: 1797107768380,
+    name: 'Xiv',
+    category: 'حسابات ألعاب',
+    price: 1099,
+    stock: 1,
+    desc: 'حساب غني بالعناصر النادرة في عدة ألعاب مع مراجعة كاملة قبل التسليم.',
+    image: ''
+  },
+  {
+    id: 1797107634842,
+    name: 'luffy',
+    category: 'حسابات ألعاب',
+    price: 850,
+    stock: 1,
+    desc: 'حساب جاهز بمواصفات مميزة وإمكانية الاطلاع على التفاصيل الكاملة.',
+    image: ''
+  },
+  {
+    id: 1797107496325,
+    name: 'Alaska',
+    category: 'ألعاب',
+    price: 800,
+    stock: 1,
+    desc: 'منتج رقمي مختار بعناية ومجهز للتسليم المنظم.',
+    image: ''
+  }
+];
+
+const DEFAULT_PRODUCT_REVIEWS = [
+  { id: 'r1', author: 'عبدالله', lang: 'عربي', rating: 5, comment: 'تجربة ممتازة وسرعة في التجاوب والوضوح.' },
+  { id: 'r2', author: 'Liam Miller', lang: 'English', rating: 5, comment: 'Clean details and smooth buying experience.' },
+  { id: 'r3', author: 'نورة', lang: 'عربي', rating: 5, comment: 'الواجهة مرتبة والمنتجات واضحة جداً.' },
+  { id: 'r4', author: 'Sofia Chen', lang: 'English', rating: 4, comment: 'Very clear listing and quick response.' }
+];
+
+const DEFAULT_CONTACTS = [
+  { id: 1, type: 'رقم هاتف / واتساب', label: 'الواتساب المباشر', value: '+966500000000' },
+  { id: 2, type: 'بريد إلكتروني', label: 'البريد الإلكتروني الرسمي', value: 'support@vexora.store' }
+];
+
+const DEFAULT_DESIGN = {
+  brandName: 'VEXORA',
+  eyebrow: 'VEXORA DIGITAL STORE',
+  heroDesc: 'متجر إلكتروني للمنتجات والحسابات الرقمية بأسعار واضحة، متابعة فورية للمخزون، ونظام طلبات منظم.',
+  bg: '#070b14',
+  panel: '#101a2b',
+  blue: '#1688ff',
+  cyan: '#39c6ff',
+  usdRate: 3.75,
+  currency: 'SAR',
+  lang: 'ar'
+};
+
+const I18N = {
+  ar: {
+    langBtn: 'EN',
+    navHome: 'الرئيسية',
+    navProducts: 'المنتجات',
+    navContact: 'التواصل',
+    cart: 'السلة',
+    admin: '⚙ الإدارة',
+    heroTitle: 'منتجات رقمية',
+    browse: '🛍️ تصفح المنتجات',
+    viewCart: '🛒 عرض السلة وإتمام الطلب',
+    feat1: '⚡ تسليم سريع ومنظم',
+    feat2: '🛡️ تحقق واضح قبل التسليم',
+    visitorsLabel: 'الزوار:',
+    ordersLabel: 'الطلبات:',
+    productsHeading: 'المنتجات المتاحة',
+    productsSub: 'اضغط على أي منتج لعرض صورته وتفاصيله وآراء العملاء العرب والأجانب.',
+    contactHeading: 'قنوات التواصل',
+    contactSub: 'تواصل معنا عبر الأرقام أو البريد الإلكتروني المعتمد.',
+    rights: 'جميع الحقوق محفوظة',
+    footerTag: 'متجر رقمي متكامل',
+    cartHeading: '🛒 سلة المشتريات وإتمام الطلب',
+    totalLabel: 'الإجمالي:',
+    nameLabel: 'اسم العميل *',
+    contactFieldLabel: 'رقم الجوال أو حساب التواصل *',
+    notesLabel: 'ملاحظات إضافية',
+    confirmOrder: '✅ تأكيد الطلب',
+    clearCart: 'تفريغ السلة',
+    adminPanelTitle: '⚙ لوحة التحكم',
+    passLabel: 'رمز الدخول',
+    loginBtn: 'دخول'
+  },
+  en: {
+    langBtn: 'AR',
+    navHome: 'Home',
+    navProducts: 'Products',
+    navContact: 'Contact',
+    cart: 'Cart',
+    admin: '⚙ Admin',
+    heroTitle: 'Digital Store',
+    browse: '🛍️ Browse Products',
+    viewCart: '🛒 View Cart & Checkout',
+    feat1: '⚡ Fast & Structured Delivery',
+    feat2: '🛡️ Clear Verification',
+    visitorsLabel: 'Visitors:',
+    ordersLabel: 'Orders:',
+    productsHeading: 'Available Products',
+    productsSub: 'Click any product to view its image, details, and Arab & international reviews.',
+    contactHeading: 'Contact Channels',
+    contactSub: 'Reach out via our phone numbers or official email.',
+    rights: 'All rights reserved',
+    footerTag: 'Complete Digital Store',
+    cartHeading: '🛒 Shopping Cart & Checkout',
+    totalLabel: 'Total:',
+    nameLabel: 'Customer Name *',
+    contactFieldLabel: 'Phone or Contact Handle *',
+    notesLabel: 'Additional Notes',
+    confirmOrder: '✅ Confirm Order',
+    clearCart: 'Clear Cart',
+    adminPanelTitle: '⚙ Control Panel',
+    passLabel: 'Access Code',
+    loginBtn: 'Login'
+  }
+};
+
+function loadJson(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val ? JSON.parse(val) : structuredClone(fallback);
+  } catch {
+    return structuredClone(fallback);
+  }
+}
+
+let products = (EMBEDDED_STATE && EMBEDDED_STATE.products) ? structuredClone(EMBEDDED_STATE.products) : loadJson('vx_prods_v3', DEFAULT_PRODUCTS);
+let contacts = (EMBEDDED_STATE && EMBEDDED_STATE.contacts) ? structuredClone(EMBEDDED_STATE.contacts) : loadJson('vx_contacts_v3', DEFAULT_CONTACTS);
+let orders = loadJson('vx_orders_v3', []);
+let cart = loadJson('vx_cart_v3', []);
+let design = { ...DEFAULT_DESIGN, ...((EMBEDDED_STATE && EMBEDDED_STATE.design) || loadJson('vx_design_v3', DEFAULT_DESIGN)) };
+let visitors = Math.max(1, Number(localStorage.getItem('vx_visitors_v3') || '0')) + 1;
+localStorage.setItem('vx_visitors_v3', String(visitors));
+
+let draftImageData = '';
+
+function saveState() {
+  localStorage.setItem('vx_prods_v3', JSON.stringify(products));
+  localStorage.setItem('vx_contacts_v3', JSON.stringify(contacts));
+  localStorage.setItem('vx_orders_v3', JSON.stringify(orders));
+  localStorage.setItem('vx_cart_v3', JSON.stringify(cart));
+  localStorage.setItem('vx_design_v3', JSON.stringify(design));
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function normalizeDigits(str) {
+  const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  return String(str || '').trim().replace(/[٠-٩]/g, d => map[d]);
+}
+
+function formatPrice(sar) {
+  const num = Number(sar) || 0;
+  if (design.currency === 'USD') {
+    return `$${(num / (Number(design.usdRate) || 3.75)).toFixed(2)}`;
+  }
+  const formatted = Number.isInteger(num) ? num.toLocaleString('en-US') : num.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  return `${formatted} ر.س`;
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function applyDesignAndLang() {
+  const r = document.documentElement;
+  r.style.setProperty('--bg', design.bg);
+  r.style.setProperty('--panel', design.panel);
+  r.style.setProperty('--blue', design.blue);
+  r.style.setProperty('--cyan', design.cyan);
+
+  const lang = design.lang === 'en' ? 'en' : 'ar';
+  r.lang = lang;
+  r.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  document.getElementById('storeLogo').innerHTML = `${escapeHtml(design.brandName.slice(0, -3) || design.brandName)}<span>${escapeHtml(design.brandName.slice(-3) || '')}</span>`;
+  document.getElementById('heroEyebrow').textContent = design.eyebrow;
+  document.getElementById('heroBrandSpan').textContent = design.brandName;
+  document.getElementById('heroDescText').textContent = design.heroDesc;
+  document.getElementById('footerBrand').textContent = design.brandName;
+  document.getElementById('currencySelect').value = design.currency || 'SAR';
+}
+
+function renderProducts() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cat = document.getElementById('categoryFilter').value;
+  const stockOnly = document.getElementById('stockFilter').value === 'available';
+  const grid = document.getElementById('productsGrid');
+
+  const list = products.filter(p => {
+    const okQ = !q || p.name.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+    const okC = !cat || p.category === cat;
+    const okS = !stockOnly || Number(p.stock) > 0;
+    return okQ && okC && okS;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">لا توجد منتجات مطابقة.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const inStock = Number(p.stock) > 0;
+    const imgSrc = p.image || 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="375" viewBox="0 0 600 375"><rect width="600" height="375" fill="#0d1726"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#39c6ff" font-family="Arial,sans-serif" font-size="30" font-weight="bold">${p.name}</text></svg>`);
+    return `
+      <article class="product">
+        <div class="img-box" onclick="openDetail(${p.id})">
+          <img src="${imgSrc}" alt="${escapeHtml(p.name)}">
+        </div>
+        <div class="product-body">
+          <div class="meta-row">
+            <span class="tag">${escapeHtml(p.category)}</span>
+            <span class="stock-pill ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? `متوفر (${p.stock})` : 'غير متوفر'}</span>
+          </div>
+          <h3 onclick="openDetail(${p.id})">${escapeHtml(p.name)}</h3>
+          <div class="desc">${escapeHtml(p.desc || '')}</div>
+          <div class="price-row">
+            <span class="price">${formatPrice(p.price)}</span>
+            <div class="card-actions">
+              <button class="btn secondary" onclick="openDetail(${p.id})">عرض التفاصيل والتعليقات</button>
+              <button class="btn" ${inStock ? '' : 'disabled'} onclick="addToCart(${p.id})">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function openDetail(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const inStock = Number(p.stock) > 0;
+  const imgHtml = p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" style="width:100%;max-height:360px;object-fit:contain;background:#070b14;border-radius:14px;border:1px solid var(--line);margin-bottom:14px">` : '';
+
+  const reviewsHtml = DEFAULT_PRODUCT_REVIEWS.map(r => `
+    <div class="review-card">
+      <div class="review-head">
+        <div>
+          <strong>${escapeHtml(r.author)}</strong>
+          <span class="lang-tag">${escapeHtml(r.lang)}</span>
+        </div>
+        <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+      </div>
+      <div class="small" style="color:var(--text);font-size:13.5px">${escapeHtml(r.comment)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('detailTitle').textContent = p.name;
+  document.getElementById('detailBody').innerHTML = `
+    ${imgHtml}
+    <div class="meta-row" style="margin-bottom:12px">
+      <span class="tag">${escapeHtml(p.category)}</span>
+      <span class="stock-pill ${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? `متوفر (${p.stock})` : 'غير متوفر'}</span>
+    </div>
+    <p style="line-height:1.85;margin:0 0 16px">${escapeHtml(p.desc || '')}</p>
+    <div class="price-row" style="margin-bottom:20px">
+      <span class="price">${formatPrice(p.price)}</span>
+      <button class="btn" ${inStock ? '' : 'disabled'} onclick="addToCart(${p.id});closeModal('detailModal')">أضف إلى السلة</button>
+    </div>
+    <h3 style="margin:0 0 8px">آراء العملاء العرب والأجانب</h3>
+    ${reviewsHtml}
+  `;
+  openModal('detailModal');
+}
+
+function renderContacts() {
+  const grid = document.getElementById('contactsGrid');
+  if (!contacts.length) {
+    grid.innerHTML = '<div class="empty">لا توجد قنوات تواصل مضافة حالياً.</div>';
+    return;
+  }
+  grid.innerHTML = contacts.map(c => `
+    <article class="product">
+      <div class="product-body">
+        <span class="tag" style="align-self:flex-start">${escapeHtml(c.type)}</span>
+        <h3 style="cursor:default">${escapeHtml(c.label)}</h3>
+        <div class="desc" style="color:var(--cyan);font-weight:700;font-size:15px">${escapeHtml(c.value)}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p || Number(p.stock) <= 0) return showToast('غير متوفر حالياً');
+  const item = cart.find(c => c.id === id);
+  const current = item ? item.qty : 0;
+  if (current + 1 > Number(p.stock)) return showToast('تجاوزت الكمية المتوفرة');
+  if (item) item.qty += 1;
+  else cart.push({ id, qty: 1 });
+  saveState();
+  updateStats();
+  showToast(`تمت إضافة ${p.name} للسلة`);
+}
+
+function changeQty(id, delta) {
+  const p = products.find(x => x.id === id);
+  const item = cart.find(c => c.id === id);
+  if (!p || !item) return;
+  const next = item.qty + delta;
+  if (next <= 0) cart = cart.filter(c => c.id !== id);
+  else if (next > Number(p.stock)) return showToast('الكمية غير متوفرة');
+  else item.qty = next;
+  saveState();
+  updateStats();
+  renderCart();
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, c) => {
+    const p = products.find(x => x.id === c.id);
+    return sum + (p ? Number(p.price) * Number(c.qty) : 0);
+  }, 0);
+}
+
+function renderCart() {
+  const box = document.getElementById('cartItemsBox');
+  if (!cart.length) {
+    box.innerHTML = '<div class="empty">السلة فارغة.</div>';
+    document.getElementById('cartTotalText').textContent = formatPrice(0);
+    return;
+  }
+  box.innerHTML = cart.map(c => {
+    const p = products.find(x => x.id === c.id);
+    if (!p) return '';
+    return `
+      <div class="cart-item">
+        <div>
+          <strong>${escapeHtml(p.name)}</strong>
+          <div class="small">${formatPrice(p.price)} × ${c.qty} = <strong>${formatPrice(p.price * c.qty)}</strong></div>
+        </div>
+        <div class="qty-box">
+          <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
+          <span>${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('cartTotalText').textContent = formatPrice(getCartTotal());
+}
+
+document.getElementById('checkoutForm').onsubmit = e => {
+  e.preventDefault();
+  if (!cart.length) return showToast('السلة فارغة');
+  const items = [];
+  for (const c of cart) {
+    const p = products.find(x => x.id === c.id);
+    if (!p || Number(p.stock) < c.qty) return showToast('تحقق من المخزون');
+    items.push({ id: p.id, name: p.name, price: Number(p.price), qty: Number(c.qty) });
+  }
+  items.forEach(it => {
+    const prod = products.find(x => x.id === it.id);
+    if (prod) prod.stock = Math.max(0, Number(prod.stock) - it.qty);
+  });
+  orders.unshift({
+    id: 'ORD-' + Date.now().toString().slice(-6),
+    date: new Date().toLocaleString('ar-SA'),
+    name: document.getElementById('custName').value.trim(),
+    contact: document.getElementById('custContact').value.trim(),
+    notes: document.getElementById('custNotes').value.trim(),
+    items,
+    totalSar: getCartTotal()
+  });
+  cart = [];
+  saveState();
+  updateStats();
+  renderProducts();
+  renderCart();
+  renderAdminOrders();
+  e.target.reset();
+  showToast('تم تسجيل الطلب بنجاح');
+};
+
+document.getElementById('clearCartBtn').onclick = () => {
+  cart = [];
+  saveState();
+  updateStats();
+  renderCart();
+};
+
+const fileInput = document.getElementById('pImageFile');
+const dropzone = document.getElementById('imageDropzone');
+const previewImg = document.getElementById('pImagePreview');
+
+dropzone.onclick = e => {
+  if (e.target.closest('#removeImageBtn')) return;
+  fileInput.click();
+};
+dropzone.ondragover = e => { e.preventDefault(); dropzone.classList.add('dragover'); };
+dropzone.ondragleave = () => dropzone.classList.remove('dragover');
+dropzone.ondrop = e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  const f = e.dataTransfer.files?.[0];
+  if (f) handleImageFile(f);
+};
+fileInput.onchange = e => {
+  const f = e.target.files?.[0];
+  if (f) handleImageFile(f);
+};
+
+function handleImageFile(file) {
+  if (!file.type.startsWith('image/')) return showToast('اختر ملف صورة صالح');
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 900;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      draftImageData = canvas.toDataURL('image/jpeg', 0.85);
+      previewImg.src = draftImageData;
+      previewImg.style.display = 'block';
+      showToast('تم تجهيز الصورة');
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.getElementById('removeImageBtn').onclick = () => {
+  draftImageData = '';
+  fileInput.value = '';
+  previewImg.src = '';
+  previewImg.style.display = 'none';
+};
+
+document.getElementById('openAdminBtn').onclick = () => {
+  document.getElementById('adminPassInput').value = '';
+  openModal('adminModal');
+};
+document.getElementById('adminLoginBtn').onclick = () => {
+  const entered = normalizeDigits(document.getElementById('adminPassInput').value);
+  if (entered === ADMIN_SECRET) {
+    document.getElementById('adminLoginView').style.display = 'none';
+    document.getElementById('adminPanelView').style.display = 'block';
+    renderAdminProducts();
+    renderAdminContacts();
+    renderAdminOrders();
+    fillDesignInputs();
+  } else {
+    showToast('رمز الدخول غير صحيح');
+  }
+};
+
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    ['tabProducts', 'tabDesign', 'tabContacts', 'tabOrders'].forEach(id => {
+      document.getElementById(id).style.display = (tab.dataset.tab === id) ? 'block' : 'none';
+    });
+  };
+});
+
+document.getElementById('productForm').onsubmit = e => {
+  e.preventDefault();
+  const editId = document.getElementById('editProdId').value;
+  const item = {
+    name: document.getElementById('pName').value.trim(),
+    category: document.getElementById('pCategory').value,
+    price: Number(document.getElementById('pPrice').value) || 0,
+    stock: Math.max(0, parseInt(document.getElementById('pStock').value, 10) || 0),
+    image: draftImageData,
+    desc: document.getElementById('pDesc').value.trim()
+  };
+
+  if (editId) {
+    const idx = products.findIndex(x => String(x.id) === String(editId));
+    if (idx !== -1) products[idx] = { ...products[idx], ...item };
+    showToast('تم تحديث المنتج');
+  } else {
+    products.unshift({ id: Date.now(), ...item });
+    showToast('تمت إضافة المنتج');
+  }
+
+  saveState();
+  renderProducts();
+  renderAdminProducts();
+  resetProductForm();
+};
+
+function resetProductForm() {
+  document.getElementById('productForm').reset();
+  document.getElementById('editProdId').value = '';
+  draftImageData = '';
+  previewImg.src = '';
+  previewImg.style.display = 'none';
+}
+document.getElementById('resetProdFormBtn').onclick = resetProductForm;
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('editProdId').value = p.id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pCategory').value = p.category;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pStock').value = p.stock;
+  document.getElementById('pDesc').value = p.desc || '';
+  draftImageData = p.image || '';
+  if (draftImageData) {
+    previewImg.src = draftImageData;
+    previewImg.style.display = 'block';
+  } else {
+    previewImg.style.display = 'none';
+  }
+}
+
+function deleteProduct(id) {
+  products = products.filter(x => x.id !== id);
+  cart = cart.filter(c => c.id !== id);
+  saveState();
+  updateStats();
+  renderProducts();
+  renderAdminProducts();
+  showToast('تم حذف المنتج');
+}
+
+function renderAdminProducts() {
+  document.getElementById('adminProductsList').innerHTML = products.map(p => `
+    <div class="admin-item">
+      <div>
+        <strong>${escapeHtml(p.name)}</strong> — <span class="small">${escapeHtml(p.category)} | ${formatPrice(p.price)} | مخزون: ${p.stock}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn secondary" onclick="editProduct(${p.id})">تعديل</button>
+        <button class="btn danger" onclick="deleteProduct(${p.id})">حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('exportStandaloneHtmlBtn').onclick = () => {
+  const snapshot = JSON.stringify({ products, contacts, design });
+  const rawHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+  const updatedHtml = rawHtml.replace(
+    /<script id="embeddedDataScript">[\s\S]*?<\/script>/,
+    `<script id="embeddedDataScript">\nconst EMBEDDED_STATE = ${snapshot};\n<\/script>`
+  );
+  const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+  showToast('تم تصدير ملف index.html شاملاً المنتجات والصور');
+};
+
+function fillDesignInputs() {
+  document.getElementById('cfgBrandName').value = design.brandName;
+  document.getElementById('cfgEyebrow').value = design.eyebrow;
+  document.getElementById('cfgHeroDesc').value = design.heroDesc;
+  document.getElementById('cfgBg').value = design.bg;
+  document.getElementById('cfgPanel').value = design.panel;
+  document.getElementById('cfgBlue').value = design.blue;
+  document.getElementById('cfgCyan').value = design.cyan;
+  document.getElementById('cfgUsdRate').value = design.usdRate;
+}
+
+document.getElementById('saveDesignBtn').onclick = () => {
+  design.brandName = document.getElementById('cfgBrandName').value.trim() || 'VEXORA';
+  design.eyebrow = document.getElementById('cfgEyebrow').value.trim() || 'VEXORA DIGITAL STORE';
+  design.heroDesc = document.getElementById('cfgHeroDesc').value.trim();
+  design.bg = document.getElementById('cfgBg').value;
+  design.panel = document.getElementById('cfgPanel').value;
+  design.blue = document.getElementById('cfgBlue').value;
+  design.cyan = document.getElementById('cfgCyan').value;
+  design.usdRate = Number(document.getElementById('cfgUsdRate').value) || 3.75;
+  saveState();
+  applyDesignAndLang();
+  renderProducts();
+  renderCart();
+  showToast('تم حفظ إعدادات المتجر');
+};
+
+document.getElementById('resetDesignBtn').onclick = () => {
+  const keepLang = design.lang;
+  const keepCurr = design.currency;
+  design = { ...DEFAULT_DESIGN, lang: keepLang, currency: keepCurr };
+  saveState();
+  fillDesignInputs();
+  applyDesignAndLang();
+  renderProducts();
+  showToast('تمت استعادة التصميم الافتراضي');
+};
+
+document.getElementById('contactForm').onsubmit = e => {
+  e.preventDefault();
+  contacts.unshift({
+    id: Date.now(),
+    type: document.getElementById('cType').value,
+    label: document.getElementById('cLabel').value.trim(),
+    value: document.getElementById('cValue').value.trim()
+  });
+  saveState();
+  renderContacts();
+  renderAdminContacts();
+  e.target.reset();
+  showToast('تمت إضافة وسيلة التواصل');
+};
+
+function deleteContact(id) {
+  contacts = contacts.filter(c => c.id !== id);
+  saveState();
+  renderContacts();
+  renderAdminContacts();
+}
+
+function renderAdminContacts() {
+  document.getElementById('adminContactsList').innerHTML = contacts.map(c => `
+    <div class="admin-item">
+      <div><strong>${escapeHtml(c.label)}</strong> (${escapeHtml(c.type)}) — <span class="small">${escapeHtml(c.value)}</span></div>
+      <button class="btn danger" onclick="deleteContact(${c.id})">حذف</button>
+    </div>
+  `).join('');
+}
+
+function renderAdminOrders() {
+  document.getElementById('adminOrdersBadge').textContent = orders.length;
+  const box = document.getElementById('adminOrdersList');
+  if (!orders.length) {
+    box.innerHTML = '<div class="empty">لا توجد طلبات مسجلة.</div>';
+    return;
+  }
+  box.innerHTML = orders.map(o => `
+    <div class="admin-item">
+      <div>
+        <strong>${o.id}</strong> — ${escapeHtml(o.name)} (${escapeHtml(o.contact)})
+        <div class="small">${o.date} • الإجمالي: <strong>${formatPrice(o.totalSar)}</strong></div>
+        <div class="small">${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join('، ')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateStats() {
+  document.getElementById('cartCount').textContent = cart.reduce((s, c) => s + Number(c.qty || 0), 0);
+  document.getElementById('visitorsCount').textContent = visitors;
+  document.getElementById('ordersStat').textContent = orders.length;
+  document.getElementById('adminOrdersBadge').textContent = orders.length;
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+document.getElementById('openCartBtn').onclick = () => { renderCart(); openModal('cartModal'); };
+document.getElementById('heroCartBtn').onclick = () => { renderCart(); openModal('cartModal'); };
+document.getElementById('currencySelect').onchange = e => {
+  design.currency = e.target.value;
+  saveState();
+  renderProducts();
+  renderCart();
+  renderAdminProducts();
+  renderAdminOrders();
+};
+document.getElementById('langBtn').onclick = () => {
+  design.lang = design.lang === 'ar' ? 'en' : 'ar';
+  saveState();
+  applyDesignAndLang();
+};
+document.getElementById('searchInput').oninput = renderProducts;
+document.getElementById('categoryFilter').onchange = renderProducts;
+document.getElementById('stockFilter').onchange = renderProducts;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+applyDesignAndLang();
+updateStats();
+renderProducts();
+renderContacts();
+</script>
+</body>
+</html>
